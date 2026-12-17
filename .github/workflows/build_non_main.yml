@@ -29,3 +29,5 @@ jobs:
       - name: build game
         run: |
           lake build
+      - name: play every level under the default rules
+        run: python3 scripts/check_playable.py
