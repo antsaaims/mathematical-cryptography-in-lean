@@ -1,4 +1,4 @@
-import GameServer.Commands
+import GameApi
 
 /-! Central documentation for every tactic unlocked in this game.
 Kept in one place (rather than scattered across level files) so the

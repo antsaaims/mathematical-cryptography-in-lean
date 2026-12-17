@@ -1,4 +1,4 @@
-import GameServer
+import GameApi
 import Mathlib.Tactic.Common
 import Game.Doc.Tactics
 import Game.Doc.Definitions
