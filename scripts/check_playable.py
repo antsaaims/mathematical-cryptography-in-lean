@@ -8,7 +8,9 @@ For each level this
    tactics and theorems which are not unlocked yet are errors, as they are for a player;
 2. checks that the visible "Type: ..." / "Try: ..." hints spell out the whole proof, so that
    a player following them is never left without the next step. Levels with hidden hints
-   (the exams) leave steps out on purpose and are skipped here.
+   (the exams) leave steps out on purpose and are skipped here;
+3. checks that every world kept its title and introduction. A level which imports a single
+   level of another world, instead of the whole world, erases them.
 """
 import json
 import os
@@ -68,7 +70,17 @@ def check(path):
     return world, level, path.relative_to(ROOT), problems
 
 
+def worlds_without_text():
+    worlds = json.loads(GAME.read_text(encoding="utf-8"))["worlds"]["nodes"]
+    return sorted(name for name, world in worlds.items()
+                  if not world.get("title") or not world.get("introduction"))
+
+
 def main():
+    incomplete = worlds_without_text()
+    for world in incomplete:
+        print(f"FAIL {world}: the world lost its title or introduction")
+
     paths = sorted((ROOT / "Game" / "Levels").glob("*/L*.lean"))
     with ThreadPoolExecutor(max_workers=int(os.environ.get("JOBS", "3"))) as pool:
         results = list(pool.map(check, paths))
@@ -78,7 +90,7 @@ def main():
         for problem in problems:
             print(f"     {problem}")
     print(f"{len(results) - len(failed)} of {len(results)} levels can be played by following the sample proof.")
-    sys.exit(1 if failed or not results else 0)
+    sys.exit(1 if failed or incomplete or not results else 0)
 
 
 if __name__ == "__main__":
