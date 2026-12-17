@@ -10,6 +10,7 @@ For each level this
    a player following them is never left without the next step. Levels with hidden hints
    (the exams) leave steps out on purpose and are skipped here.
 """
+import json
 import os
 import re
 import subprocess
@@ -21,6 +22,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # the options of the `Game` package, see `lakefile.lean`
 OPTIONS = ["-Dlinter.all=false", "-Dpp.showLetValues=true", "-Dtactic.hygienic=false"]
+
+
+# the server also reads the name of the game from here
+GAME = ROOT / ".lake" / "gamedata" / "game.json"
 
 
 def parse(path):
@@ -46,7 +51,8 @@ def check(path):
             missing = [step for step in steps if step not in typed]
             problems.append(f"hints don't spell out: {missing or steps}")
 
-    runner = f'Runner "Game" "{world}" {level} (difficulty := 2) (inventory := []) := by\n'
+    game = json.loads(GAME.read_text(encoding="utf-8"))["name"]
+    runner = f'Runner "{game}" "{world}" {level} (difficulty := 2) (inventory := []) := by\n'
     content = f"import GameServer\n{source}\n\n{runner}" + "\n".join(proof) + "\n"
     with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False, encoding="utf-8") as f:
         f.write(content)
