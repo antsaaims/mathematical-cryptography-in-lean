@@ -52,6 +52,12 @@ Prerequisites: Node.js 26, elan, and lake. The game server must be the version m
 
 Then open http://localhost:3000/g/local/mathematical-cryptography-in-lean in your browser.
 
+### Checking That Every Level Can Be Finished
+
+    python3 scripts/check_playable.py
+
+This plays each level under the game server's default rules, where only unlocked tactics and theorems may be used. GitHub runs it on every push, and a failure stops the build from being saved for publishing.
+
 ### Publishing an Update
 
 1. Push to `main` and wait for the green check in the Actions tab. The built game is kept there for 90 days.

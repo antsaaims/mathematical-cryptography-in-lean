@@ -48,6 +48,17 @@ must run on the stock community server. Instead:
 | 21 | Quadratic map from a bilinear map | UOV L01 | UOV L06/L08 (`QuadraticMap.comp`) | — | — |
 | 22 | Quotient rings (`AdjoinRoot`) | UOV L09 | FinalExam L01 (`ring` transfer) | — | FinalExam |
 
+## Unlocking tools
+
+Under the default rules a player can only use tactics and theorems that the
+game has unlocked. Every tool a level's proof or hints use must therefore
+appear in a `NewTactic` / `NewTheorem` in that level or an earlier one, with a
+doc entry in `Game/Doc/`. Introduce each tool in one level only: the game makes
+a world depend on *every* world that introduces a tool it uses.
+
+`scripts/check_playable.py` plays all levels under these rules and checks that
+visible hints spell out the whole proof. GitHub runs it on every push.
+
 ## Auditing this table
 
 Before calling any world "done," check every row has a non-empty spaced
