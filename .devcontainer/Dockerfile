@@ -1,28 +1,19 @@
-FROM mcr.microsoft.com/devcontainers/base:ubuntu-22.04
+FROM mcr.microsoft.com/devcontainers/javascript-node:26-bookworm
 
-SHELL ["/bin/bash", "-c"]
+# The game server (leangame) in the version of the game, e.g. `v4.35.0` for
+# `leanprover/lean4:v4.35.0`. It finds the game as a sibling folder in `/workspaces`, which only
+# root can write to. Docker caches this step: after a tag has moved, rebuild without cache.
+COPY lean-toolchain /tmp/lean-toolchain
+RUN version="$(sed -E 's/.*:(v[0-9.]+).*/\1/' /tmp/lean-toolchain)" \
+  && git clone --depth 1 --branch "$version" https://github.com/leanprover-community/lean4game.git /workspaces/leangame \
+  && chown -R node:node /workspaces/leangame
 
-# Install system dependencies
-RUN apt-get update && \
-    apt-get install -y curl git python3 sudo xz-utils && \
-    apt-get clean
+USER node
 
-# Install Node.js 22 LTS via binary tarball (avoids NodeSource repo issues
-# and ensures Node 22 is at /usr/local/bin, taking precedence over any
-# Node 18 that Codespaces override might inject)
-RUN ARCH=$(dpkg --print-architecture) && \
-    if [ "$ARCH" = "amd64" ]; then NODE_ARCH=x64; \
-    elif [ "$ARCH" = "arm64" ]; then NODE_ARCH=arm64; \
-    else NODE_ARCH=x64; fi && \
-    curl -fsSL "https://nodejs.org/dist/v22.11.0/node-v22.11.0-linux-${NODE_ARCH}.tar.xz" \
-      -o /tmp/node.tar.xz && \
-    tar -xf /tmp/node.tar.xz -C /usr/local --strip-components=1 && \
-    rm /tmp/node.tar.xz && \
-    node --version && npm --version
+# the browser for the tests of the game server is not needed
+RUN cd /workspaces/leangame && CYPRESS_INSTALL_BINARY=0 npm ci && npm cache clean --force
 
-# Ensure vscode user exists with correct home directory
-RUN mkdir -p /home/vscode && \
-    chown -R vscode:vscode /home/vscode
-
-ENV HOME=/home/vscode
-USER vscode
+# install elan and the Lean toolchain of the game
+RUN curl https://elan.lean-lang.org/elan-init.sh -sSf \
+  | sh -s -- -y --default-toolchain "$(cat /tmp/lean-toolchain)"
+ENV PATH="/home/node/.elan/bin:${PATH}"
