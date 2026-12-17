@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.PerfectSecrecy.L02_OneTimePad
+import Game.Levels.PerfectSecrecy
 import Mathlib.Tactic.Common
 
 World "FoundationsExam"

@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.SecretSharing.L02_PolynomialRing
+import Game.Levels.SecretSharing
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.Tactic.Ring
 

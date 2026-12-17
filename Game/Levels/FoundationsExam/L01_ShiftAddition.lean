@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.ClassicalCiphers.L07_Capstone
+import Game.Levels.ClassicalCiphers
 import Mathlib.Tactic.Common
 
 World "FoundationsExam"

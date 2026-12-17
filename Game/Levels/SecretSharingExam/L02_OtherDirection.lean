@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.SecretSharing.L03_Uniqueness
+import Game.Levels.SecretSharing
 import Mathlib.Tactic.Common
 
 World "SecretSharingExam"

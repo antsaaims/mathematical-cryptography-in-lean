@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.PublicKeyCrypto.L05_Capstone
+import Game.Levels.PublicKeyCrypto
 import Mathlib.Tactic.Ring
 
 World "PublicKeyExam"

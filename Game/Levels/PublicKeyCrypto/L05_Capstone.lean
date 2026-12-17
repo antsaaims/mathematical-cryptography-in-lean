@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.ModularArithmetic.L06_Euler
+import Game.Levels.ModularArithmetic
 import Mathlib.Tactic.Common
 import Mathlib.Tactic.Ring
 

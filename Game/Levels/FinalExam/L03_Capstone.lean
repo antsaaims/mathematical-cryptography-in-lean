@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.UOV.L10_InvertibleProportion
+import Game.Levels.UOV
 import Mathlib.Tactic.Common
 
 World "FinalExam"

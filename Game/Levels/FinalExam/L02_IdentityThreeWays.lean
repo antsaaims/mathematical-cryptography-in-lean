@@ -1,6 +1,5 @@
 import Game.Metadata
-import Game.Levels.MatrixAlgebra.L08_Capstone
-import Game.Levels.MatrixAlgebra.L07_Rank
+import Game.Levels.MatrixAlgebra
 import Mathlib.Tactic.Common
 
 World "FinalExam"

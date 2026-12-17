@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.GroupsAndOrders.L05_Capstone
+import Game.Levels.GroupsAndOrders
 import Mathlib.Tactic.Common
 
 World "NumberTheoryExam"

@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.PublicKeyCrypto.L02_ModEqToolkit
+import Game.Levels.PublicKeyCrypto
 import Mathlib.Tactic.Common
 
 World "PublicKeyExam"
