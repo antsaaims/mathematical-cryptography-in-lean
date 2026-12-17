@@ -21,9 +21,9 @@
     },
     {
       "label": "game: start server",
-      "detail": "manually (re)start the lean4game client + relay (already runs automatically on Codespace start via postStartCommand)",
+      "detail": "manually (re)start the game server (already runs automatically when VS Code connects to the Codespace)",
       "type": "shell",
-      "command": "bash .devcontainer/run-server.sh",
+      "command": "bash .devcontainer/start-server.sh",
       "isBackground": true,
       "problemMatcher": [],
       "presentation": {
@@ -37,7 +37,7 @@
       "id": "openSimpleBrowser",
       "type": "command",
       "command": "simpleBrowser.show",
-      "args": ["http://localhost:3000"]
+      "args": ["http://localhost:3000/g/local/mathematical-cryptography-in-lean"]
     }
   ]
 }
