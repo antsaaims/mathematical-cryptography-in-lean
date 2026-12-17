@@ -52,3 +52,4 @@ represents this fundamental operation.
 "
 
 NewDefinition LinearMap
+NewTheorem LinearMap.comp_apply

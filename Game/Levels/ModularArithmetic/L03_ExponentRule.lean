@@ -46,3 +46,5 @@ every pair of natural-number exponents.
 
 **APOS stage:** Process — a general exponent law, reused as a black-box tool.
 "
+
+NewTheorem pow_mul

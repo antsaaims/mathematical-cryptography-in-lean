@@ -31,6 +31,10 @@ evaluates to that constant everywhere.
 
 def shamirSecret {F : Type} [Field F] (P : Polynomial F) : F := P.eval 0
 
+/-- `shamirSecret P = P.eval 0`: the secret carried by the dealer's
+polynomial `P` is its value at `0`. -/
+DefinitionDoc shamirSecret as "shamirSecret"
+
 Statement (F : Type) [Field F] (secret : F) :
     shamirSecret (Polynomial.C secret) = secret := by
   Hint "Unfold the definition to reach a statement about `Polynomial.eval`. Type: unfold shamirSecret"
@@ -47,3 +51,6 @@ exactly this definition.
 **APOS stage:** Object — naming 'the secret' as a specific operation on the
 dealer's polynomial, not just an informal idea.
 "
+
+NewDefinition shamirSecret
+NewTheorem Polynomial.eval_C

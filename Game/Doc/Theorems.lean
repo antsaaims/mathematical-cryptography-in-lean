@@ -72,3 +72,113 @@ TheoremDoc QuadraticMap.comp_apply as "QuadraticMap.comp_apply" in "Linear Algeb
 /-- `f`, viewed inside its own quotient ring `AdjoinRoot f`, becomes exactly
 `0` — the defining sense in which `AdjoinRoot f` has a root of `f`. -/
 TheoremDoc AdjoinRoot.mk_self as "AdjoinRoot.mk_self" in "Linear Algebra"
+
+/-- Undoing a bijection: `e.symm (e x) = x`. Applying `e` and then its inverse
+brings you back to where you started. -/
+TheoremDoc Equiv.symm_apply_apply as "symm_apply_apply" in "Algebra"
+
+/-- Regrouping a sum: `a + b + c = a + (b + c)`. -/
+TheoremDoc add_assoc as "add_assoc" in "Algebra"
+
+/-- Adding zero changes nothing: `a + 0 = a`. -/
+TheoremDoc add_zero as "add_zero" in "Algebra"
+
+/-- The exponent law `a ^ (m * n) = (a ^ m) ^ n`. Use `rw [← pow_mul]` to combine
+two stacked powers into one. -/
+TheoremDoc pow_mul as "pow_mul" in "Algebra"
+
+/-- A power of a product is the product of the powers:
+`(a * b) ^ n = a ^ n * b ^ n`. -/
+TheoremDoc mul_pow as "mul_pow" in "Algebra"
+
+/-- The order of a product does not matter: `a * b = b * a`. -/
+TheoremDoc mul_comm as "mul_comm" in "Algebra"
+
+/-- Every power of one is one: `1 ^ n = 1`. -/
+TheoremDoc one_pow as "one_pow" in "Algebra"
+
+/-- Multiplying by one changes nothing: `a * 1 = a`. -/
+TheoremDoc mul_one as "mul_one" in "Algebra"
+
+/-- Multiplying by zero gives zero: `a * 0 = 0`. -/
+TheoremDoc MulZeroClass.mul_zero as "mul_zero" in "Algebra" insert "mul_zero"
+
+/-- The interpolating polynomial passes through its points: evaluating
+`Lagrange.interpolate s v r` at `v i` gives `r i`, for `i ∈ s` and distinct
+nodes `v`. -/
+TheoremDoc Lagrange.eval_interpolate_at_node as "eval_interpolate_at_node" in "Polynomials"
+
+/-- Two interpolations over the same distinct nodes are equal exactly when their
+values agree at every `i ∈ s`. -/
+TheoremDoc Lagrange.interpolate_eq_iff_values_eq_on as "interpolate_eq_iff_values_eq_on" in "Polynomials"
+
+/-- If the values `r` and `r'` agree at every `i ∈ s`, they interpolate to the
+same polynomial. -/
+TheoremDoc Lagrange.interpolate_eq_of_values_eq_on as "interpolate_eq_of_values_eq_on" in "Polynomials"
+
+/-- A polynomial whose degree is less than the number of nodes equals the
+interpolation of its own values at those nodes. -/
+TheoremDoc Lagrange.eq_interpolate_of_eval_eq as "eq_interpolate_of_eval_eq" in "Polynomials"
+
+/-- A constant polynomial has the same value everywhere: evaluating `C a` at any
+`x` gives `a`. -/
+TheoremDoc Polynomial.eval_C as "eval_C" in "Polynomials"
+
+/-- Multiplying a matrix by the identity matrix changes nothing: `A * 1 = A`. -/
+TheoremDoc Matrix.mul_one as "Matrix.mul_one" in "Linear Algebra"
+
+/-- The identity matrix has determinant `1`. -/
+TheoremDoc Matrix.det_one as "det_one" in "Linear Algebra"
+
+/-- The determinant of a product is the product of the determinants:
+`(A * B).det = A.det * B.det`. -/
+TheoremDoc Matrix.det_mul as "det_mul" in "Linear Algebra"
+
+/-- The zero matrix has determinant `0`, as long as it has at least one row. -/
+TheoremDoc Matrix.det_zero as "det_zero" in "Linear Algebra"
+
+/-- Scaling an `n × n` matrix by `c` scales its determinant by `c ^ n`. Lean writes
+the size `n` as `Fintype.card (Fin n)`. -/
+TheoremDoc Matrix.det_smul as "det_smul" in "Linear Algebra"
+
+/-- Transposing a product reverses the order: `(A * B)ᵀ = Bᵀ * Aᵀ`. -/
+TheoremDoc Matrix.transpose_mul as "transpose_mul" in "Linear Algebra"
+
+/-- The transpose of a sum is the sum of the transposes: `(A + B)ᵀ = Aᵀ + Bᵀ`. -/
+TheoremDoc Matrix.transpose_add as "transpose_add" in "Linear Algebra"
+
+/-- Transposing a submatrix swaps the row and column selections:
+`(A.submatrix r c)ᵀ = Aᵀ.submatrix c r`. -/
+TheoremDoc Matrix.transpose_submatrix as "transpose_submatrix" in "Linear Algebra"
+
+/-- Every submatrix of the zero matrix is a zero matrix. -/
+TheoremDoc Matrix.submatrix_zero as "submatrix_zero" in "Linear Algebra"
+
+/-- The identity matrix has full rank: its rank is the number of its rows. -/
+TheoremDoc Matrix.rank_one as "rank_one" in "Linear Algebra"
+
+/-- The type `Fin n` has exactly `n` elements: `Fintype.card (Fin n) = n`. -/
+TheoremDoc Fintype.card_fin as "card_fin" in "Combinatorics"
+
+/-- `1` is a unit, that is, it has a multiplicative inverse. For matrices this says
+that the identity matrix is invertible. -/
+TheoremDoc isUnit_one as "isUnit_one" in "Algebra"
+
+/-- In a field, the elements with a multiplicative inverse are exactly the nonzero
+ones: `IsUnit a ↔ a ≠ 0`. -/
+TheoremDoc isUnit_iff_ne_zero as "isUnit_iff_ne_zero" in "Algebra"
+
+/-- Composing linear maps means applying one after the other:
+`(g.comp f) x = g (f x)`. -/
+TheoremDoc LinearMap.comp_apply as "LinearMap.comp_apply" in "Linear Algebra"
+
+/-- Composition of linear maps can be regrouped:
+`(h.comp g).comp f = h.comp (g.comp f)`. -/
+TheoremDoc LinearMap.comp_assoc as "LinearMap.comp_assoc" in "Linear Algebra"
+
+/-- A map that respects addition, such as a linear map, satisfies
+`f (x + y) = f x + f y`. -/
+TheoremDoc map_add as "map_add" in "Algebra"
+
+/-- Scaling anything by zero gives zero: `0 • A = 0`. -/
+TheoremDoc zero_smul as "zero_smul" in "Linear Algebra"

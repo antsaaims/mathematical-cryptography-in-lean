@@ -101,3 +101,5 @@ finishing before this course is genuinely done.
 and Object (Level 5-6) material from this entire world into the single identity
 that powers MinRank attacks.
 "
+
+NewTheorem MulZeroClass.mul_zero

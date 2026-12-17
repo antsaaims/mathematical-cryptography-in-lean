@@ -54,3 +54,4 @@ In quadratic-form-based cryptography (like UOV), transpose identities are pervas
 "
 
 NewDefinition Matrix.transpose
+NewTheorem Matrix.transpose_mul

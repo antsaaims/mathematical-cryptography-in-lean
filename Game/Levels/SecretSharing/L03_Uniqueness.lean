@@ -48,3 +48,5 @@ for ambiguity.
 **APOS stage:** Object — treating 'the interpolating polynomial' as a
 single well-defined object determined by, and determining, its input data.
 "
+
+NewTheorem Lagrange.interpolate_eq_iff_values_eq_on

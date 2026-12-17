@@ -42,6 +42,14 @@ def vigenereEncrypt {n : ℕ} (key m : Fin n → ZMod 26) : Fin n → ZMod 26 :=
 def vigenereDecrypt {n : ℕ} (key c : Fin n → ZMod 26) : Fin n → ZMod 26 :=
   fun i => c i - key i
 
+/-- `vigenereEncrypt key m` shifts each letter of `m` by the matching letter of
+the key: position `i` becomes `m i + key i`. -/
+DefinitionDoc vigenereEncrypt as "vigenereEncrypt"
+
+/-- `vigenereDecrypt key c` undoes the shift at each position: position `i`
+becomes `c i - key i`. -/
+DefinitionDoc vigenereDecrypt as "vigenereDecrypt"
+
 Statement {n : ℕ} (key m : Fin n → ZMod 26) :
     vigenereDecrypt key (vigenereEncrypt key m) = m := by
   Hint "Two functions are equal when they agree everywhere. Type: funext i"
@@ -68,4 +76,5 @@ it takes to close that gap for good.
 single indexed function rather than 26 separate cases.
 "
 
-NewTactic funext
+NewTactic funext unfold
+NewDefinition vigenereEncrypt vigenereDecrypt

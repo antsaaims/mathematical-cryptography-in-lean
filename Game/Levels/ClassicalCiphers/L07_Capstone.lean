@@ -39,6 +39,12 @@ then close with `ring`.
 def caesarEncrypt (k m : ZMod 26) : ZMod 26 := m + k
 def caesarDecrypt (k c : ZMod 26) : ZMod 26 := c - k
 
+/-- `caesarEncrypt k m = m + k`: shift the letter `m` forward by the key `k`. -/
+DefinitionDoc caesarEncrypt as "caesarEncrypt"
+
+/-- `caesarDecrypt k c = c - k`: shift the letter `c` back by the key `k`. -/
+DefinitionDoc caesarDecrypt as "caesarDecrypt"
+
 Statement (k m : ZMod 26) : caesarDecrypt k (caesarEncrypt k m) = m := by
   Hint "First unfold both definitions to reveal the ring identity underneath. Type: unfold caesarEncrypt caesarDecrypt"
   unfold caesarEncrypt caesarDecrypt
@@ -71,4 +77,4 @@ used only once — closes exactly the gap this Conclusion just named.
 world, synthesized across three increasingly general ciphers.
 "
 
-NewTactic unfold
+NewDefinition caesarEncrypt caesarDecrypt

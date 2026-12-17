@@ -34,6 +34,14 @@ exactly this shape before.
 def elgamalEncryptMask {n : ℕ} (g : ZMod n) (a k : ℕ) : ZMod n := (g ^ a) ^ k
 def elgamalDecryptMask {n : ℕ} (g : ZMod n) (a k : ℕ) : ZMod n := (g ^ k) ^ a
 
+/-- `elgamalEncryptMask g a k = (g ^ a) ^ k`: the mask Bob computes from
+Alice's public key `g ^ a` and his one-time secret `k`. -/
+DefinitionDoc elgamalEncryptMask as "elgamalEncryptMask"
+
+/-- `elgamalDecryptMask g a k = (g ^ k) ^ a`: the mask Alice computes from
+Bob's `g ^ k` and her secret exponent `a`. -/
+DefinitionDoc elgamalDecryptMask as "elgamalDecryptMask"
+
 Statement {n : ℕ} (g : ZMod n) (a k : ℕ) :
     elgamalDecryptMask g a k = elgamalEncryptMask g a k := by
   Hint (hidden := true) "Unfold both definitions to reach plain exponent arithmetic."
@@ -51,3 +59,5 @@ two different parties, so it cancels out at decryption time.
 **APOS stage:** Object — recognizing the same abstract structure underneath
 a new cryptographic protocol.
 "
+
+NewDefinition elgamalEncryptMask elgamalDecryptMask

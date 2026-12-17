@@ -53,3 +53,4 @@ construct, not just a computation.
 "
 
 NewDefinition Matrix.submatrix
+NewTheorem Matrix.transpose_submatrix

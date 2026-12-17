@@ -50,3 +50,5 @@ checking that is exactly a determinant computation, nothing more exotic.
 **APOS stage:** Object — chaining two equivalences into a third, more
 concrete one.
 "
+
+NewTheorem isUnit_iff_ne_zero

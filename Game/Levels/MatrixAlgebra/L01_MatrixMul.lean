@@ -56,3 +56,4 @@ before determinants show up in Level 3.
 "
 
 NewDefinition Matrix
+NewTheorem Matrix.mul_one

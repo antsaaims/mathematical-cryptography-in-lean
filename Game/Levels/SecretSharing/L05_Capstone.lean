@@ -45,6 +45,10 @@ reconstructed polynomial with `P` itself, then unfold `shamirSecret`.
 def shamirShares {F : Type} [Field F] {ι : Type} (P : Polynomial F) (v : ι → F) :
     ι → F := fun i => P.eval (v i)
 
+/-- `shamirShares P v i = P.eval (v i)`: participant `i`'s share is the value
+of the dealer's polynomial `P` at their point `v i`. -/
+DefinitionDoc shamirShares as "shamirShares"
+
 Statement {F : Type} [Field F] {ι : Type} [DecidableEq ι]
     (s : Finset ι) (v : ι → F) (P : Polynomial F)
     (hvs : Set.InjOn v s) (hdeg : P.degree < s.card) :
@@ -80,3 +84,7 @@ World** — both independent tracks you may already have started.
 that makes reconstruction unique) into the full correctness statement of a
 real cryptographic protocol.
 "
+
+NewTactic rfl
+NewDefinition shamirShares
+NewTheorem Lagrange.eq_interpolate_of_eval_eq

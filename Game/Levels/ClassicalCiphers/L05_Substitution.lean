@@ -57,3 +57,4 @@ the ciphertext), which is exactly how these ciphers are broken in practice,
 "
 
 NewDefinition Equiv.Perm
+NewTheorem Equiv.symm_apply_apply

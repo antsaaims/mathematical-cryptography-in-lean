@@ -50,3 +50,4 @@ indicating a rank deficiency.
 **APOS stage:** Action — a single, direct application of a known fact.
 "
 NewDefinition Matrix.det
+NewTheorem Matrix.det_one

@@ -39,6 +39,7 @@ Statement (n e d k m : ℕ) (hcop : Nat.Coprime m n) (hkey : e * d = 1 + k * n.t
   rw [← pow_mul, hkey]
   Hint "Split off the lone `m`, exactly as in Level 3. Type: have hstep : m ^ (1 + k * n.totient) = m * (m ^ n.totient) ^ k := by ring"
   have hstep : m ^ (1 + k * n.totient) = m * (m ^ n.totient) ^ k := by ring
+  Hint "Use `hstep` to rewrite the goal. Type: rw [hstep]"
   rw [hstep]
   Hint "Euler's Theorem: the repeated factor is congruent to 1. Type: have heuler : m ^ n.totient ≡ 1 [MOD n] := Nat.ModEq.pow_totient hcop"
   have heuler : m ^ n.totient ≡ 1 [MOD n] := Nat.ModEq.pow_totient hcop
@@ -82,3 +83,5 @@ independent tracks you may already have started.
 **APOS stage:** Schema — Euler's Theorem, the exponent-split identity, and
 the congruence toolkit, synthesized into one complete correctness proof.
 "
+
+NewTheorem one_pow mul_one

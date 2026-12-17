@@ -51,3 +51,4 @@ matrix's independence structure, not a step-by-step computation.
 "
 
 NewDefinition Matrix.rank
+NewTheorem Matrix.rank_one Fintype.card_fin

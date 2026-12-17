@@ -47,3 +47,5 @@ Real systems add padding schemes specifically to break this property.
 **APOS stage:** Object — treating 'raise to the e-th power' as a single
 structural map, not just a computation to repeat.
 "
+
+NewTheorem mul_pow

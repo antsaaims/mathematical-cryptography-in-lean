@@ -48,3 +48,5 @@ transpose, and rank — the underlying algebra is still the algebra you know.
 **APOS stage:** Action — the same mechanical comfort as Tutorial World,
 applied to a new kind of object.
 "
+
+NewTactic «show»

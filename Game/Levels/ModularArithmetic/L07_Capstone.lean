@@ -63,3 +63,5 @@ Cryptography World assumes you already have.
 **APOS stage:** Schema — the exponent law from Level 3, synthesized into a
 real protocol's correctness guarantee.
 "
+
+NewTheorem mul_comm

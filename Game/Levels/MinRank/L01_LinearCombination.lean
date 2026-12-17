@@ -47,3 +47,5 @@ have low rank.
 
 **APOS stage:** Action — two explicit, mechanical simplification steps.
 "
+
+NewTheorem zero_smul

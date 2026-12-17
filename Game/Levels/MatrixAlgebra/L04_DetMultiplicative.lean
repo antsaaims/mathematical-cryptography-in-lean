@@ -51,3 +51,4 @@ products of simpler ones.
 operation*, not just a single value.
 "
 
+NewTheorem Matrix.det_mul

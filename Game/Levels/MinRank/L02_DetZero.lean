@@ -51,3 +51,5 @@ low rank.
 
 **APOS stage:** Action — a short, explicit chain of mechanical steps.
 "
+
+NewTheorem Matrix.det_zero

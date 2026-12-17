@@ -46,3 +46,11 @@ TacticDoc funext
 proved separately, that later tactics can then use — a named intermediate
 step inside a larger proof. -/
 TacticDoc «have»
+
+/-- `rfl` closes a goal `a = b` when both sides are the same by definition,
+even if they are written differently. -/
+TacticDoc rfl
+
+/-- `show P` restates the goal as `P`, when `P` means the same thing by
+definition. Use it to put the goal in a form that other tactics recognize. -/
+TacticDoc «show»

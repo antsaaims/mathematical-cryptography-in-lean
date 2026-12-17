@@ -48,3 +48,4 @@ a polynomial passing through the same points.
 "
 
 NewDefinition Lagrange.interpolate
+NewTheorem Lagrange.eval_interpolate_at_node

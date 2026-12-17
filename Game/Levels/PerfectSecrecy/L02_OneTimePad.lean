@@ -37,6 +37,10 @@ using it to finish.
 def otpEncrypt {n : ℕ} (k m : Fin n → ZMod 2) : Fin n → ZMod 2 :=
   fun i => m i + k i
 
+/-- `otpEncrypt k m` adds the key to the message bit by bit: position `i`
+becomes `m i + k i` in `ZMod 2`. -/
+DefinitionDoc otpEncrypt as "otpEncrypt"
+
 Statement {n : ℕ} (k m : Fin n → ZMod 2) :
     otpEncrypt k (otpEncrypt k m) = m := by
   Hint "Two functions are equal exactly when they agree everywhere. Type: funext i"
@@ -60,3 +64,5 @@ statement about a whole indexed family at once.
 "
 
 NewTactic «have»
+NewDefinition otpEncrypt
+NewTheorem add_assoc add_zero

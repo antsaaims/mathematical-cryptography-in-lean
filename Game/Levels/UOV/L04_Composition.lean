@@ -37,7 +37,7 @@ Statement {R : Type} [CommRing R] {M N P Q : Type}
     [AddCommGroup Q] [Module R Q]
     (f : M →ₗ[R] N) (g : N →ₗ[R] P) (h : P →ₗ[R] Q) :
     (h.comp g).comp f = h.comp (g.comp f) := by
-  Hint "Composition of linear maps is associative. Use `LinearMap.comp_assoc`."
+  Hint "Composition of linear maps is associative. Use `LinearMap.comp_assoc`. Type: rw [LinearMap.comp_assoc]"
   rw [LinearMap.comp_assoc]
 
 Conclusion
@@ -49,3 +49,5 @@ maps, and associativity guarantees we can regroup compositions as needed.
 **APOS stage:** Process — a structural law about *how composition behaves*, not
 just one computation.
 "
+
+NewTheorem LinearMap.comp_assoc

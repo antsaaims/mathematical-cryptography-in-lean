@@ -74,4 +74,4 @@ invertible/determinant equivalence (the full-rank equivalence remains stated,
 not formalized).
 "
 
-NewTheorem Matrix.isUnit_iff_isUnit_det
+NewTheorem Matrix.isUnit_iff_isUnit_det isUnit_one

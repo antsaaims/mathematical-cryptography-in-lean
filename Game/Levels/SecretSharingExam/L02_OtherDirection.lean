@@ -39,3 +39,5 @@ polynomial really is a bijection on this data.
 **APOS stage:** N/A — a retrieval checkpoint proving the converse of a
 prior level's fact, not new teaching content.
 "
+
+NewTheorem Lagrange.interpolate_eq_of_values_eq_on

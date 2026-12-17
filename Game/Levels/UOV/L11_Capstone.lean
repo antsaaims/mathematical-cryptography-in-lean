@@ -86,3 +86,5 @@ reappear as an *attacker's* tool in the **Final Exam**.
 UOV's signing key, synthesizing both worlds into one protocol-level
 guarantee.
 "
+
+NewTheorem map_add

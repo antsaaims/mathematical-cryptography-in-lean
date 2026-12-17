@@ -37,7 +37,7 @@ key sit next to each other.
 
 Statement {n : ℕ} (k m1 m2 : Fin n → ZMod 2) :
     (fun i => otpEncrypt k m1 i + otpEncrypt k m2 i) = (fun i => m1 i + m2 i) := by
-  Hint "Two functions are equal exactly when they agree everywhere. Type: funext i"
+  Hint "As in Level 2, compare the two functions one position at a time. Type: funext i"
   funext i
   Hint "Unfold both encryptions to expose the underlying bit arithmetic. Type: unfold otpEncrypt"
   unfold otpEncrypt
