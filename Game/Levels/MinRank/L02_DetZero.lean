@@ -46,7 +46,7 @@ Conclusion
 "
 When all coefficients are zero, the linear combination is the zero matrix — which
 has determinant zero and rank zero. This is the trivial combination, which MinRank
-excludes ("not all zero"). The interesting challenge is finding non-trivial
+excludes (\"not all zero\"). The interesting challenge is finding non-trivial
 $\\lambda_i$ that produce low rank.
 
 **APOS stage:** Action — a short, explicit chain of mechanical steps.
