@@ -42,7 +42,7 @@ Theorems tab of your inventory, on the right.
 
 Statement (sigma : Equiv.Perm (Fin 26)) (m : Fin 26) :
     sigma.symm (sigma m) = m := by
-  Hint "This is the defining property of an inverse permutation. Type: exact Equiv.symm_apply_apply sigma m"
+  Hint "This is the defining property of an inverse permutation. Type: `exact Equiv.symm_apply_apply sigma m`"
   exact Equiv.symm_apply_apply sigma m
 
 Conclusion

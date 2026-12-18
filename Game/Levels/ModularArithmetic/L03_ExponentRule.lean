@@ -34,7 +34,7 @@ already proved it once and for all, as `pow_mul`.
 "
 
 Statement {n : ℕ} (g : ZMod n) (a b : ℕ) : g ^ (a * b) = (g ^ a) ^ b := by
-  Hint "This exact law is the Mathlib lemma `pow_mul`. Type: exact pow_mul g a b"
+  Hint "This exact law is the Mathlib lemma `pow_mul`. Type: `exact pow_mul g a b`"
   exact pow_mul g a b
 
 Conclusion

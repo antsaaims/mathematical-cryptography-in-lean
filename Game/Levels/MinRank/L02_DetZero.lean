@@ -35,11 +35,11 @@ Statement {F : Type} [Field F] {n : ℕ} [NeZero n]
     (c : F) (A : Matrix (Fin n) (Fin n) F)
     (h : c = 0) :
     (c • A).det = 0 := by
-  Hint "Substitute c with 0 using `h`. Type: rw [h]"
+  Hint "Substitute c with 0 using `h`. Type: `rw [h]`"
   rw [h]
-  Hint "Simplify 0 • A to 0. Type: rw [zero_smul]"
+  Hint "Simplify 0 • A to 0. Type: `rw [zero_smul]`"
   rw [zero_smul]
-  Hint "Use `simp` to show det(0) = 0. Type: simp [Matrix.det_zero]"
+  Hint "Use `simp` to show det(0) = 0. Type: `simp [Matrix.det_zero]`"
   simp [Matrix.det_zero]
 
 Conclusion

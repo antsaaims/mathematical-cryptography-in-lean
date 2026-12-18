@@ -28,7 +28,7 @@ Same idea as before: this is a concrete computation in `ZMod 26`, so
 "
 
 Statement : (10 : ZMod 26) - 3 = 7 := by
-  Hint "Another concrete ZMod computation. Type: decide"
+  Hint "Another concrete ZMod computation. Type: `decide`"
   decide
 
 Conclusion

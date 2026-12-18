@@ -36,9 +36,9 @@ Prove `b`.
 "
 
 Statement (a b : Prop) (h : a → b) (ha : a) : b := by
-  Hint "To prove `b`, it suffices to prove `a` since `h : a → b`. Type: apply h"
+  Hint "To prove `b`, it suffices to prove `a` since `h : a → b`. Type: `apply h`"
   apply h
-  Hint "Now prove `a` using your hypothesis `ha`. Type: exact ha"
+  Hint "Now prove `a` using your hypothesis `ha`. Type: `exact ha`"
   exact ha
 
 Conclusion

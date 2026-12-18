@@ -23,7 +23,8 @@ the nonzero elements of `ZMod p` around.
 ### Your Task
 
 Prove Fermat's Little Theorem: for a prime `p` and nonzero `a : ZMod p`,
-`a ^ (p - 1) = 1`.
+`a ^ (p - 1) = 1`. In the goal, `[Fact p.Prime]` is how Lean records the
+assumption that `p` is prime, so that `ZMod p` is known to be a field.
 
 ### Strategy
 
@@ -31,7 +32,7 @@ Mathlib already has this exact theorem.
 "
 
 Statement (p : ℕ) [Fact p.Prime] (a : ZMod p) (ha : a ≠ 0) : a ^ (p - 1) = 1 := by
-  Hint "This is exactly Mathlib's statement of Fermat's Little Theorem. Type: exact ZMod.pow_card_sub_one_eq_one ha"
+  Hint "This is exactly Mathlib's statement of Fermat's Little Theorem. Type: `exact ZMod.pow_card_sub_one_eq_one ha`"
   exact ZMod.pow_card_sub_one_eq_one ha
 
 Conclusion

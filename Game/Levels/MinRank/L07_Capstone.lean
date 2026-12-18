@@ -37,11 +37,11 @@ Statement {F : Type} [Field F] {n : ℕ}
     (c : F) (A : Matrix (Fin n) (Fin n) F)
     (h : A.det = 0) :
     (c • A).det = 0 := by
-  Hint "Step 1: Rewrite det(c • A) = c^Fintype.card (Fin n) * det(A). Type: rw [Matrix.det_smul]"
+  Hint "Step 1: Rewrite det(c • A) = c^Fintype.card (Fin n) * det(A). Type: `rw [Matrix.det_smul]`"
   rw [Matrix.det_smul]
-  Hint "Step 2: Substitute det(A) = 0 using hypothesis h. Type: rw [h]"
+  Hint "Step 2: Substitute det(A) = 0 using hypothesis h. Type: `rw [h]`"
   rw [h]
-  Hint "Step 3: Simplify c^n * 0 to 0. Type: rw [mul_zero]"
+  Hint "Step 3: Simplify c^n * 0 to 0. Type: `rw [mul_zero]`"
   rw [mul_zero]
 
 Conclusion

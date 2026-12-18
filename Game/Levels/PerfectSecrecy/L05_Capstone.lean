@@ -37,13 +37,13 @@ key sit next to each other.
 
 Statement {n : ℕ} (k m1 m2 : Fin n → ZMod 2) :
     (fun i => otpEncrypt k m1 i + otpEncrypt k m2 i) = (fun i => m1 i + m2 i) := by
-  Hint "As in Level 2, compare the two functions one position at a time. Type: funext i"
+  Hint "As in Level 2, compare the two functions one position at a time. Type: `funext i`"
   funext i
-  Hint "Unfold both encryptions to expose the underlying bit arithmetic. Type: unfold otpEncrypt"
+  Hint "Unfold both encryptions to expose the underlying bit arithmetic. Type: `unfold otpEncrypt`"
   unfold otpEncrypt
-  Hint "Regroup the sum so both copies of the key are adjacent. Type: have step : m1 i + k i + (m2 i + k i) = m1 i + m2 i + (k i + k i) := by ring"
+  Hint "Regroup the sum so both copies of the key are adjacent. Type: `have step : m1 i + k i + (m2 i + k i) = m1 i + m2 i + (k i + k i) := by ring`"
   have step : m1 i + k i + (m2 i + k i) = m1 i + m2 i + (k i + k i) := by ring
-  Hint "Rewrite using `step`, then cancel the two key copies exactly as in Level 1. Type: rw [step, xor_self_zero, add_zero]"
+  Hint "Rewrite using `step`, then cancel the two key copies exactly as in Level 1. Type: `rw [step, xor_self_zero, add_zero]`"
   rw [step, xor_self_zero, add_zero]
 
 Conclusion

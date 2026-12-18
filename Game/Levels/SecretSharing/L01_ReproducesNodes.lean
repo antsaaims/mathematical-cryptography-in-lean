@@ -39,7 +39,7 @@ Statement {F : Type} [Field F] {ι : Type} [DecidableEq ι]
     (s : Finset ι) (v r : ι → F) (i : ι)
     (hvs : Set.InjOn v s) (hi : i ∈ s) :
     Polynomial.eval (v i) (Lagrange.interpolate s v r) = r i := by
-  Hint "This is exactly Mathlib's statement of the fact. Type: exact Lagrange.eval_interpolate_at_node r hvs hi"
+  Hint "This is exactly Mathlib's statement of the fact. Type: `exact Lagrange.eval_interpolate_at_node r hvs hi`"
   exact Lagrange.eval_interpolate_at_node r hvs hi
 
 Conclusion

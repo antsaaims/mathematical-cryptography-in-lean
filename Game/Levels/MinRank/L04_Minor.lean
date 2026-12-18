@@ -46,7 +46,7 @@ determinant directly.
 
 Statement :
     ((1 : Matrix (Fin 3) (Fin 3) (ZMod 5)).submatrix ![0, 1] ![0, 1]).det = 1 := by
-  Hint "Every value here is concrete and finite — Lean can compute the whole thing. Type: decide"
+  Hint "Every value here is concrete and finite — Lean can compute the whole thing. Type: `decide`"
   decide
 
 Conclusion

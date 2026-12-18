@@ -27,7 +27,7 @@ Everything here is a small, fixed number — Lean can just check it.
 "
 
 Statement : (3 : ZMod 20) * 7 = 1 := by
-  Hint "Small, fixed numbers — Lean can compute this directly. Type: decide"
+  Hint "Small, fixed numbers — Lean can compute this directly. Type: `decide`"
   decide
 
 Conclusion

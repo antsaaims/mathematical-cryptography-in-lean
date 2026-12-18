@@ -39,7 +39,7 @@ baseline: the identity is the farthest thing from singular.
 
 Statement {F : Type} [Field F] {n : ℕ} :
     (1 : Matrix (Fin n) (Fin n) F).det = 1 := by
-  Hint "The lemma `Matrix.det_one` gives det(1) = 1. Type: exact Matrix.det_one"
+  Hint "The lemma `Matrix.det_one` gives det(1) = 1. Type: `exact Matrix.det_one`"
   exact Matrix.det_one
 
 Conclusion

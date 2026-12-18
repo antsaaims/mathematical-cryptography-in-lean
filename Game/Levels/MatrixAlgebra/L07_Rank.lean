@@ -31,9 +31,9 @@ Prove that the `n × n` identity matrix has rank `n`.
 
 Statement {F : Type} [Field F] {n : ℕ} :
     Matrix.rank (1 : Matrix (Fin n) (Fin n) F) = n := by
-  Hint "Start from the rank of the identity matrix. Type: rw [Matrix.rank_one]"
+  Hint "Start from the rank of the identity matrix. Type: `rw [Matrix.rank_one]`"
   rw [Matrix.rank_one]
-  Hint "Simplify the count of `Fin n` down to `n`. Type: rw [Fintype.card_fin]"
+  Hint "Simplify the count of `Fin n` down to `n`. Type: `rw [Fintype.card_fin]`"
   rw [Fintype.card_fin]
 
 Conclusion

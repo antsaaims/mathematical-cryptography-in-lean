@@ -40,7 +40,7 @@ Statement {F : Type} [Field F] {n : ℕ}
     (A B : Matrix (Fin n) (Fin n) F) :
     (A * B).det = A.det * B.det := by
   Hint "Use `Matrix.det_mul` which states (A * B).det = A.det * B.det."
-  Hint "Type: exact Matrix.det_mul A B"
+  Hint "Type: `exact Matrix.det_mul A B`"
   exact Matrix.det_mul A B
 
 Conclusion

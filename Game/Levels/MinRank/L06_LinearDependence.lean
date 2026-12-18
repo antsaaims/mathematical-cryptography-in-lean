@@ -33,7 +33,7 @@ Statement {F : Type} [Field F] {m n : ℕ}
     (A B : Matrix (Fin m) (Fin n) F) :
     Matrix.transpose (A + B) = Matrix.transpose A + Matrix.transpose B := by
   Hint "The transpose of a sum is the sum of transposes."
-  Hint "Type: exact Matrix.transpose_add A B"
+  Hint "Type: `exact Matrix.transpose_add A B`"
   exact Matrix.transpose_add A B
 
 Conclusion

@@ -36,9 +36,9 @@ DefinitionDoc shamirSecret as "shamirSecret"
 
 Statement (F : Type) [Field F] (secret : F) :
     shamirSecret (Polynomial.C secret) = secret := by
-  Hint "Unfold the definition to reach a statement about `Polynomial.eval`. Type: unfold shamirSecret"
+  Hint "Unfold the definition to reach a statement about `Polynomial.eval`. Type: `unfold shamirSecret`"
   unfold shamirSecret
-  Hint "A constant polynomial evaluates to that constant everywhere. Type: exact Polynomial.eval_C"
+  Hint "A constant polynomial evaluates to that constant everywhere. Type: `exact Polynomial.eval_C`"
   exact Polynomial.eval_C
 
 Conclusion

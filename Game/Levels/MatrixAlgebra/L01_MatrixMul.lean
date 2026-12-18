@@ -41,7 +41,7 @@ possible fact about how matrices act on the things they multiply.
 
 Statement {F : Type} [Field F] {n : ℕ} (A : Matrix (Fin n) (Fin n) F) :
     A * 1 = A := by
-  Hint "The identity `Matrix.mul_one` states A * 1 = A. Type: exact Matrix.mul_one A"
+  Hint "The identity `Matrix.mul_one` states A * 1 = A. Type: `exact Matrix.mul_one A`"
   exact Matrix.mul_one A
 
 Conclusion

@@ -35,7 +35,7 @@ number, `.2` the pair of proofs, and `.2.1` the first of those proofs.
 
 Statement (n m a b : ℕ) (co : n.Coprime m) :
     (Nat.chineseRemainder co a b : ℕ) ≡ a [MOD n] := by
-  Hint "The witness carries its own two congruence proofs bundled with it — take the first one. Type: exact (Nat.chineseRemainder co a b).2.1"
+  Hint "The witness carries its own two congruence proofs bundled with it — take the first one. Type: `exact (Nat.chineseRemainder co a b).2.1`"
   exact (Nat.chineseRemainder co a b).2.1
 
 Conclusion

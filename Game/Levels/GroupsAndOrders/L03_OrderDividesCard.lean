@@ -20,7 +20,8 @@ of the whole group.
 
 ### Your Task
 
-Prove that `orderOf g` divides `Fintype.card G`.
+Prove that `orderOf g` divides `Fintype.card G`. Lean writes \"divides\"
+as `∣` (typed `\\|`), not the ordinary `|`.
 
 ### Strategy
 
@@ -31,7 +32,7 @@ from the goal, so the lemma's name alone is enough.
 
 Statement {G : Type} [Group G] [Fintype G] (g : G) :
     orderOf g ∣ Fintype.card G := by
-  Hint "This is a direct consequence of Lagrange's Theorem, already in Mathlib. Type: exact orderOf_dvd_card"
+  Hint "This is a direct consequence of Lagrange's Theorem, already in Mathlib. Type: `exact orderOf_dvd_card`"
   exact orderOf_dvd_card
 
 Conclusion

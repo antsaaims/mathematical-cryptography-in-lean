@@ -34,7 +34,7 @@ Another once-and-for-all Mathlib fact for commutative monoids: `mul_pow`.
 
 Statement {n : ℕ} (m1 m2 : ZMod n) (e : ℕ) :
     (m1 * m2) ^ e = m1 ^ e * m2 ^ e := by
-  Hint "This is the Mathlib lemma `mul_pow`. Type: exact mul_pow m1 m2 e"
+  Hint "This is the Mathlib lemma `mul_pow`. Type: `exact mul_pow m1 m2 e`"
   exact mul_pow m1 m2 e
 
 Conclusion

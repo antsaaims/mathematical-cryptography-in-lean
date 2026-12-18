@@ -35,23 +35,23 @@ toolkit.
 
 Statement (n e d k m : ℕ) (hcop : Nat.Coprime m n) (hkey : e * d = 1 + k * n.totient) :
     (m ^ e) ^ d ≡ m [MOD n] := by
-  Hint "Combine the two exponents, then substitute the key relation. Type: rw [← pow_mul, hkey]"
+  Hint "Combine the two exponents, then substitute the key relation. Type: `rw [← pow_mul, hkey]`"
   rw [← pow_mul, hkey]
-  Hint "Split off the lone `m`, exactly as in Level 3. Type: have hstep : m ^ (1 + k * n.totient) = m * (m ^ n.totient) ^ k := by ring"
+  Hint "Split off the lone `m`, exactly as in Level 3. Type: `have hstep : m ^ (1 + k * n.totient) = m * (m ^ n.totient) ^ k := by ring`"
   have hstep : m ^ (1 + k * n.totient) = m * (m ^ n.totient) ^ k := by ring
-  Hint "Use `hstep` to rewrite the goal. Type: rw [hstep]"
+  Hint "Use `hstep` to rewrite the goal. Type: `rw [hstep]`"
   rw [hstep]
-  Hint "Euler's Theorem: the repeated factor is congruent to 1. Type: have heuler : m ^ n.totient ≡ 1 [MOD n] := Nat.ModEq.pow_totient hcop"
+  Hint "Euler's Theorem: the repeated factor is congruent to 1. Type: `have heuler : m ^ n.totient ≡ 1 [MOD n] := Nat.ModEq.pow_totient hcop`"
   have heuler : m ^ n.totient ≡ 1 [MOD n] := Nat.ModEq.pow_totient hcop
-  Hint "Raise `heuler` to the `k`-th power, exactly as in Level 2. Type: have hpow : (m ^ n.totient) ^ k ≡ 1 ^ k [MOD n] := Nat.ModEq.pow k heuler"
+  Hint "Raise `heuler` to the `k`-th power, exactly as in Level 2. Type: `have hpow : (m ^ n.totient) ^ k ≡ 1 ^ k [MOD n] := Nat.ModEq.pow k heuler`"
   have hpow : (m ^ n.totient) ^ k ≡ 1 ^ k [MOD n] := Nat.ModEq.pow k heuler
-  Hint "Simplify `1 ^ k` to `1`. Type: rw [one_pow] at hpow"
+  Hint "Simplify `1 ^ k` to `1`. Type: `rw [one_pow] at hpow`"
   rw [one_pow] at hpow
-  Hint "Multiply `hpow` by `m` on the left, as in Level 2. Type: have hfinal : m * (m ^ n.totient) ^ k ≡ m * 1 [MOD n] := Nat.ModEq.mul_left m hpow"
+  Hint "Multiply `hpow` by `m` on the left, as in Level 2. Type: `have hfinal : m * (m ^ n.totient) ^ k ≡ m * 1 [MOD n] := Nat.ModEq.mul_left m hpow`"
   have hfinal : m * (m ^ n.totient) ^ k ≡ m * 1 [MOD n] := Nat.ModEq.mul_left m hpow
-  Hint "Simplify `m * 1` to `m` inside `hfinal`, then it's exactly the goal. Type: rw [mul_one] at hfinal"
+  Hint "Simplify `m * 1` to `m` inside `hfinal`, then it's exactly the goal. Type: `rw [mul_one] at hfinal`"
   rw [mul_one] at hfinal
-  Hint "Finish with `hfinal`. Type: exact hfinal"
+  Hint "Finish with `hfinal`. Type: `exact hfinal`"
   exact hfinal
 
 Conclusion

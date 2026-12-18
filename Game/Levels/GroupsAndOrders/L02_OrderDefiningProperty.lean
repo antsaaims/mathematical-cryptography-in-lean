@@ -27,7 +27,7 @@ This is, essentially, what `orderOf` was built to satisfy.
 "
 
 Statement {G : Type} [Group G] (g : G) : g ^ orderOf g = 1 := by
-  Hint "Mathlib's own defining property of `orderOf`. Type: exact pow_orderOf_eq_one g"
+  Hint "Mathlib's own defining property of `orderOf`. Type: `exact pow_orderOf_eq_one g`"
   exact pow_orderOf_eq_one g
 
 Conclusion

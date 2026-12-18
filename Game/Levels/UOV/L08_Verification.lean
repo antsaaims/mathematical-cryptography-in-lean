@@ -52,11 +52,11 @@ Statement {R M N : Type} [CommRing R]
     (e : M ≃ₗ[R] M) (F : QuadraticMap R M N)
     (w : M) (y : N) (hF : F w = y) :
     (F.comp e.toLinearMap) (e.symm w) = y := by
-  Hint "Step 1: Unfold composition, now for a quadratic map. Type: show F (e (e.symm w)) = y"
+  Hint "Step 1: Unfold composition, now for a quadratic map. Type: `show F (e (e.symm w)) = y`"
   show F (e (e.symm w)) = y
-  Hint "Step 2: Simplify e (e.symm w) to w. Type: rw [e.apply_symm_apply]"
+  Hint "Step 2: Simplify e (e.symm w) to w. Type: `rw [e.apply_symm_apply]`"
   rw [e.apply_symm_apply]
-  Hint "Step 3: The goal is now F w = y, which is hF. Type: exact hF"
+  Hint "Step 3: The goal is now F w = y, which is hF. Type: `exact hF`"
   exact hF
 
 Conclusion

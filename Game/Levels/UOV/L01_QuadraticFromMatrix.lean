@@ -40,7 +40,7 @@ Mathlib already has this exact fact — it's essentially the definition.
 Statement {R M N : Type} [CommSemiring R] [AddCommMonoid M] [Module R M]
     [AddCommMonoid N] [Module R N] (B : LinearMap.BilinMap R M N) (x : M) :
     B.toQuadraticMap x = B x x := by
-  Hint "This is Mathlib's own defining fact about `toQuadraticMap`. Type: exact LinearMap.BilinMap.toQuadraticMap_apply B x"
+  Hint "This is Mathlib's own defining fact about `toQuadraticMap`. Type: `exact LinearMap.BilinMap.toQuadraticMap_apply B x`"
   exact LinearMap.BilinMap.toQuadraticMap_apply B x
 
 Conclusion

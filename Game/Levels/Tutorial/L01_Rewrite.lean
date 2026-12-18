@@ -34,9 +34,9 @@ Equivalently, you could rewrite `y` first using `rw [g]`, then `x` using `rw [h]
 "
 
 Statement (x y : ℕ) (h : x = 2) (g : y = 4) : x + x = y := by
-  Hint "Start by rewriting `x` to `2` using your hypothesis `h`. Type: rw [h]"
+  Hint "Start by rewriting `x` to `2` using your hypothesis `h`. Type: `rw [h]`"
   rw [h]
-  Hint "Now rewrite `y` to `4` using your hypothesis `g`. Type: rw [g]"
+  Hint "Now rewrite `y` to `4` using your hypothesis `g`. Type: `rw [g]`"
   rw [g]
 
 Conclusion

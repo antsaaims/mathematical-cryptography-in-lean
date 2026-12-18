@@ -39,7 +39,7 @@ manipulating such quadratic forms.
 Statement {F : Type} [Field F] {m n k : ℕ}
     (A : Matrix (Fin m) (Fin n) F) (B : Matrix (Fin n) (Fin k) F) :
     Matrix.transpose (A * B) = Matrix.transpose B * Matrix.transpose A := by
-  Hint "Use `Matrix.transpose_mul`. Type: exact Matrix.transpose_mul A B"
+  Hint "Use `Matrix.transpose_mul`. Type: `exact Matrix.transpose_mul A B`"
   exact Matrix.transpose_mul A B
 
 Conclusion

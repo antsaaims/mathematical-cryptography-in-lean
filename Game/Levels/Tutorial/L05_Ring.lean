@@ -37,7 +37,7 @@ verifies them automatically.
 
 Statement {R : Type} [CommSemiring R] (a b : R) :
     (a + b)^2 = a^2 + 2*a*b + b^2 := by
-  Hint "The `ring` tactic proves this polynomial identity automatically. Type: ring"
+  Hint "The `ring` tactic proves this polynomial identity automatically. Type: `ring`"
   ring
 
 Conclusion

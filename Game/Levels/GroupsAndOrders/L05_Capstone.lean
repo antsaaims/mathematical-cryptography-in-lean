@@ -30,9 +30,9 @@ order.
 
 Statement {G : Type} [Group G] [Fintype G] (g : G) (h : orderOf g = Fintype.card G) :
     g ^ Fintype.card G = 1 := by
-  Hint "Rewrite the goal using the generator hypothesis, backwards, to reach `orderOf g`. Type: rw [← h]"
+  Hint "Rewrite the goal using the generator hypothesis, backwards, to reach `orderOf g`. Type: `rw [← h]`"
   rw [← h]
-  Hint "This is exactly Level 2's defining property. Type: exact pow_orderOf_eq_one g"
+  Hint "This is exactly Level 2's defining property. Type: `exact pow_orderOf_eq_one g`"
   exact pow_orderOf_eq_one g
 
 Conclusion

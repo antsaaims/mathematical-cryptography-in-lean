@@ -37,7 +37,7 @@ Check this concrete example: encrypting `7` with shift `3` gives `10`.
 "
 
 Statement : (7 : ZMod 26) + 3 = 10 := by
-  Hint "ZMod 26 arithmetic on concrete numbers can be checked by direct computation. Type: decide"
+  Hint "ZMod 26 arithmetic on concrete numbers can be checked by direct computation. Type: `decide`"
   decide
 
 Conclusion

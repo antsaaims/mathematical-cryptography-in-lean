@@ -40,7 +40,7 @@ Mathlib already has this exact theorem too — it even calls it by name.
 "
 
 Statement (x n : ℕ) (h : Nat.Coprime x n) : x ^ n.totient ≡ 1 [MOD n] := by
-  Hint "Mathlib literally calls this 'the Fermat-Euler totient theorem.' Type: exact Nat.ModEq.pow_totient h"
+  Hint "Mathlib literally calls this 'the Fermat-Euler totient theorem.' Type: `exact Nat.ModEq.pow_totient h`"
   exact Nat.ModEq.pow_totient h
 
 Conclusion

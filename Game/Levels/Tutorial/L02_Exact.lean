@@ -33,7 +33,7 @@ identity. When the goal exactly matches a hypothesis or previously proved result
 "
 
 Statement {U : Type} (x y : U) (h : x = y) : x = y := by
-  Hint "Your hypothesis `h` is exactly the goal. Type: exact h"
+  Hint "Your hypothesis `h` is exactly the goal. Type: `exact h`"
   exact h
 
 Conclusion

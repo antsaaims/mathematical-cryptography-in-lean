@@ -38,7 +38,7 @@ hypothesis `h : a * b = b * a`, prove that `g^(a*b) = g^(b*a)`.
 
 Statement {M : Type} [CommMonoid M] (g : M) (a b : ℕ) (h : a * b = b * a) :
     g^(a*b) = g^(b*a) := by
-  Hint "Rewrite `a * b` to `b * a` using hypothesis `h`. Type: rw [h]"
+  Hint "Rewrite `a * b` to `b * a` using hypothesis `h`. Type: `rw [h]`"
   rw [h]
 
 Conclusion

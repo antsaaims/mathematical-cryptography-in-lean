@@ -34,7 +34,7 @@ World) closes it directly — no case-by-case checking needed.
 "
 
 Statement (m k : ZMod 26) : (m + k) - k = m := by
-  Hint "This is a ring identity: adding then subtracting k cancels out. Type: ring"
+  Hint "This is a ring identity: adding then subtracting k cancels out. Type: `ring`"
   ring
 
 Conclusion

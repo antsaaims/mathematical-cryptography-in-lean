@@ -30,7 +30,9 @@ the pigeonhole guarantee below is something you'll actually prove.
 ### Your Task
 
 Given `f : α → β` with `α` strictly bigger than `β`, prove two *different*
-inputs exist that `f` sends to the *same* output.
+inputs exist that `f` sends to the *same* output. In the goal, `∃ a1 a2`
+reads \"there exist `a1` and `a2`\", `∧` reads \"and\", and `≠` is \"is not
+equal to\"; `Fintype.card α` is the number of elements of `α`.
 
 ### Strategy
 
@@ -40,7 +42,7 @@ Mathlib already has the pigeonhole principle in exactly this form.
 Statement {α β : Type} [Fintype α] [Fintype β] [DecidableEq β] (f : α → β)
     (h : Fintype.card β < Fintype.card α) :
     ∃ a1 a2, a1 ≠ a2 ∧ f a1 = f a2 := by
-  Hint "This is precisely Mathlib's pigeonhole principle. Type: exact Fintype.exists_ne_map_eq_of_card_lt f h"
+  Hint "This is precisely Mathlib's pigeonhole principle. Type: `exact Fintype.exists_ne_map_eq_of_card_lt f h`"
   exact Fintype.exists_ne_map_eq_of_card_lt f h
 
 Conclusion

@@ -42,7 +42,7 @@ Statement {F : Type} [Field F] {n : ℕ}
     (c : F) (A : Matrix (Fin n) (Fin n) F) :
     (c • A).det = c ^ Fintype.card (Fin n) * A.det := by
   Hint "Use `Matrix.det_smul` which gives det(c • A) = c^n * det(A)."
-  Hint "Type: exact Matrix.det_smul A c"
+  Hint "Type: `exact Matrix.det_smul A c`"
   exact Matrix.det_smul A c
 
 Conclusion

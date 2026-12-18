@@ -33,7 +33,9 @@ letter at each position.)
 ### Strategy
 
 Two functions on `Fin n` are equal exactly when they agree at every input
-(`funext`). After that, each position is the same one-position roundtrip
+(`funext`). (`Fin n` is the type of the `n` positions `0, 1, …, n-1`, and
+`fun i => m i + key i` is the function sending position `i` to
+`m i + key i`.) After that, each position is the same one-position roundtrip
 identity you already proved for Caesar back in Level 3.
 "
 
@@ -53,11 +55,11 @@ DefinitionDoc vigenereDecrypt as "vigenereDecrypt"
 
 Statement {n : ℕ} (key m : Fin n → ZMod 26) :
     vigenereDecrypt key (vigenereEncrypt key m) = m := by
-  Hint "Two functions are equal when they agree everywhere. Type: funext i"
+  Hint "Two functions are equal when they agree everywhere. Type: `funext i`"
   funext i
-  Hint "Unfold both definitions to reach the same ring identity as the Caesar roundtrip. Type: unfold vigenereEncrypt vigenereDecrypt"
+  Hint "Unfold both definitions to reach the same ring identity as the Caesar roundtrip. Type: `unfold vigenereEncrypt vigenereDecrypt`"
   unfold vigenereEncrypt vigenereDecrypt
-  Hint "Finish exactly as you did for Caesar. Type: ring"
+  Hint "Finish exactly as you did for Caesar. Type: `ring`"
   ring
 
 Conclusion

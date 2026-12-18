@@ -28,7 +28,7 @@ congruences involved yet.
 "
 
 Statement (m k t : ℕ) : m ^ (1 + k * t) = m * (m ^ t) ^ k := by
-  Hint "This is a pure exponent-arithmetic identity. Type: ring"
+  Hint "This is a pure exponent-arithmetic identity. Type: `ring`"
   ring
 
 Conclusion

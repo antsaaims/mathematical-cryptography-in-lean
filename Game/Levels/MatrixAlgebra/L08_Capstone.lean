@@ -49,7 +49,7 @@ iff `h : P ↔ Q`, and `h.mp` is its left-to-right direction, `P → Q`.
 
 Statement {F : Type} [Field F] {n : ℕ} :
     IsUnit (1 : Matrix (Fin n) (Fin n) F).det := by
-  Hint "Transfer invertibility of the identity matrix onto its determinant. Type: exact (Matrix.isUnit_iff_isUnit_det 1).mp isUnit_one"
+  Hint "Transfer invertibility of the identity matrix onto its determinant. Type: `exact (Matrix.isUnit_iff_isUnit_det 1).mp isUnit_one`"
   exact (Matrix.isUnit_iff_isUnit_det 1).mp isUnit_one
 
 Conclusion

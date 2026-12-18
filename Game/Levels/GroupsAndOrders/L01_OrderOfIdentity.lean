@@ -28,7 +28,7 @@ Mathlib already has this exact fact.
 "
 
 Statement {G : Type} [Group G] : orderOf (1 : G) = 1 := by
-  Hint "This is Mathlib's own statement of the fact. Type: exact orderOf_one"
+  Hint "This is Mathlib's own statement of the fact. Type: `exact orderOf_one`"
   exact orderOf_one
 
 Conclusion

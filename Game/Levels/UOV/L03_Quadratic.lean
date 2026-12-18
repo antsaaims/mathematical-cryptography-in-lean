@@ -37,7 +37,7 @@ the public key is a composition.
 
 Statement {R : Type} [CommRing R] (a b : R) :
     (a + b)^2 = a^2 + 2*a*b + b^2 := by
-  Hint "The `ring` tactic proves this automatically. Type: ring"
+  Hint "The `ring` tactic proves this automatically. Type: `ring`"
   ring
 
 Conclusion

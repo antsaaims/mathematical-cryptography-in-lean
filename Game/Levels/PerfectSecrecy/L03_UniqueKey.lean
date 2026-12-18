@@ -35,9 +35,9 @@ Substitute one hypothesis into the other, then cancel the shared `m`.
 "
 
 Statement (m c k1 k2 : ZMod 2) (h1 : m + k1 = c) (h2 : m + k2 = c) : k1 = k2 := by
-  Hint "Replace `c` in `h1` using `h2`, so both sides mention only `m`, `k1`, `k2`. Type: rw [← h2] at h1"
+  Hint "Replace `c` in `h1` using `h2`, so both sides mention only `m`, `k1`, `k2`. Type: `rw [← h2] at h1`"
   rw [← h2] at h1
-  Hint "Both sides now start with `m + …` — cancel it. Type: exact add_left_cancel h1"
+  Hint "Both sides now start with `m + …` — cancel it. Type: `exact add_left_cancel h1`"
   exact add_left_cancel h1
 
 Conclusion

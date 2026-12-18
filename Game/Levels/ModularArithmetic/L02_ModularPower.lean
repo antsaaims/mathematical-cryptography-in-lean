@@ -29,7 +29,7 @@ Another finite computation — `decide` handles it.
 "
 
 Statement : (2 : ZMod 5) ^ 4 = 1 := by
-  Hint "Concrete modular exponentiation — compute and compare. Type: decide"
+  Hint "Concrete modular exponentiation — compute and compare. Type: `decide`"
   decide
 
 Conclusion

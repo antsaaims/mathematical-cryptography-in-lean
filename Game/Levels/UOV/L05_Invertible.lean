@@ -37,7 +37,7 @@ Statement {R : Type} [CommRing R] {M N : Type}
     [AddCommGroup N] [Module R N]
     (e : M ≃ₗ[R] N) :
     e.symm.toLinearMap.comp e.toLinearMap = LinearMap.id := by
-  Hint "Use `e.symm_comp`, which states that `e.symm.toLinearMap.comp e.toLinearMap` is `LinearMap.id`. Type: exact e.symm_comp"
+  Hint "Use `e.symm_comp`, which states that `e.symm.toLinearMap.comp e.toLinearMap` is `LinearMap.id`. Type: `exact e.symm_comp`"
   exact e.symm_comp
 
 Conclusion

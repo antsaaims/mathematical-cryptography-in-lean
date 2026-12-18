@@ -37,7 +37,7 @@ that a unit is exactly a nonzero element.
 
 Statement {F : Type} [Field F] {n : ℕ} (A : Matrix (Fin n) (Fin n) F) :
     IsUnit A ↔ A.det ≠ 0 := by
-  Hint "Combine Matrix Algebra World's `Matrix.isUnit_iff_isUnit_det` with the fact that, in a field, a unit is exactly a nonzero element. Type: rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]"
+  Hint "Combine Matrix Algebra World's `Matrix.isUnit_iff_isUnit_det` with the fact that, in a field, a unit is exactly a nonzero element. Type: `rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]`"
   rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
 
 Conclusion

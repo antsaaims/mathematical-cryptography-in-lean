@@ -34,9 +34,9 @@ Prove that `c • A + 0 • A = c • A` for any matrix `A` and scalar `c`.
 Statement {F : Type} [Field F] {m n : ℕ}
     (c : F) (A : Matrix (Fin m) (Fin n) F) :
     c • A + 0 • A = c • A := by
-  Hint "Simplify 0 • A to 0 using `zero_smul`. Type: rw [zero_smul]"
+  Hint "Simplify 0 • A to 0 using `zero_smul`. Type: `rw [zero_smul]`"
   rw [zero_smul]
-  Hint "Simplify c • A + 0 to c • A using `add_zero`. Type: rw [add_zero]"
+  Hint "Simplify c • A + 0 to c • A using `add_zero`. Type: `rw [add_zero]`"
   rw [add_zero]
 
 Conclusion

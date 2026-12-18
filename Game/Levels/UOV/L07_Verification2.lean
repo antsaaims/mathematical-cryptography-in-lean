@@ -41,7 +41,7 @@ Statement {R : Type} [CommRing R] {M : Type}
     [AddCommGroup M] [Module R M]
     (e : M ≃ₗ[R] M) (w : M) :
     e.toLinearMap (e.symm w) = w := by
-  Hint "Use `e.apply_symm_apply`, which states `e (e.symm w) = w`. Type: exact e.apply_symm_apply w"
+  Hint "Use `e.apply_symm_apply`, which states `e (e.symm w) = w`. Type: `exact e.apply_symm_apply w`"
   exact e.apply_symm_apply w
 
 Conclusion

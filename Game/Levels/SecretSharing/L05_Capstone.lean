@@ -55,9 +55,9 @@ Statement {F : Type} [Field F] {ι : Type} [DecidableEq ι]
     (s : Finset ι) (v : ι → F) (P : Polynomial F)
     (hvs : Set.InjOn v s) (hdeg : P.degree < s.card) :
     Polynomial.eval 0 (Lagrange.interpolate s v (shamirShares P v)) = shamirSecret P := by
-  Hint "The lemma's last argument is a proof that each share is `P.eval (v i)`. By the definition of `shamirShares` that holds for every `i`, so the proof is just `rfl`, written `fun i _ => rfl`. Type: rw [← Lagrange.eq_interpolate_of_eval_eq (shamirShares P v) hvs hdeg (fun i _ => rfl)]"
+  Hint "The lemma's last argument is a proof that each share is `P.eval (v i)`. By the definition of `shamirShares` that holds for every `i`, so the proof is just `rfl`, written `fun i _ => rfl`. Type: `rw [← Lagrange.eq_interpolate_of_eval_eq (shamirShares P v) hvs hdeg (fun i _ => rfl)]`"
   rw [← Lagrange.eq_interpolate_of_eval_eq (shamirShares P v) hvs hdeg (fun i _ => rfl)]
-  Hint "The goal is now exactly the definition of `shamirSecret`. Type: rfl"
+  Hint "The goal is now exactly the definition of `shamirSecret`. Type: `rfl`"
   rfl
 
 Conclusion

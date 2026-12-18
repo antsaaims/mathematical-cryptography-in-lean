@@ -33,7 +33,7 @@ Again pure ring arithmetic — commutativity and associativity of addition in
 "
 
 Statement (m k1 k2 : ZMod 26) : (m + k1) + k2 = (m + k2) + k1 := by
-  Hint "Rearranging sums is exactly what `ring` normalizes. Type: ring"
+  Hint "Rearranging sums is exactly what `ring` normalizes. Type: `ring`"
   ring
 
 Conclusion

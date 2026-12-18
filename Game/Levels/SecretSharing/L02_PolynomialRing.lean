@@ -29,7 +29,7 @@ ring whose elements are polynomials instead of numbers.
 
 Statement : (Polynomial.X + 1 : Polynomial (ZMod 5)) ^ 2
     = Polynomial.X ^ 2 + 2 * Polynomial.X + 1 := by
-  Hint "This closes exactly like every other commutative-ring identity you've proved. Type: ring"
+  Hint "This closes exactly like every other commutative-ring identity you've proved. Type: `ring`"
   ring
 
 Conclusion

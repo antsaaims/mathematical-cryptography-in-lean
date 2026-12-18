@@ -30,9 +30,9 @@ with a tactic from Tutorial World.
 Statement {F : Type} [Field F] {m n : ℕ}
     (A B : Matrix (Fin m) (Fin n) F) (i : Fin m) (j : Fin n) :
     (A + B) i j = (B + A) i j := by
-  Hint "This is an equation in `F` about the entries `A i j` and `B i j` — the same field you worked with in Tutorial and Modular Arithmetic World. Type: show A i j + B i j = B i j + A i j"
+  Hint "This is an equation in `F` about the entries `A i j` and `B i j` — the same field you worked with in Tutorial and Modular Arithmetic World. Type: `show A i j + B i j = B i j + A i j`"
   show A i j + B i j = B i j + A i j
-  Hint "Finish with the same tactic you used to prove commutativity facts before. Type: ring"
+  Hint "Finish with the same tactic you used to prove commutativity facts before. Type: `ring`"
   ring
 
 Conclusion

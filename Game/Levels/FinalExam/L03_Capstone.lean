@@ -35,7 +35,7 @@ Statement {F : Type} [Field F] {n : ℕ} (A : Matrix (Fin n) (Fin n) F)
     (h : A.det = 0) : ¬ IsUnit A := by
   Hint (hidden := true) "Rewrite twice, as in UOV World, Level 10: first with `Matrix.isUnit_iff_isUnit_det`, then with `isUnit_iff_ne_zero`."
   rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
-  Hint (hidden := true) "The goal `¬ A.det ≠ 0` unfolds to `(A.det ≠ 0) → False`. Assume `hne : A.det ≠ 0` and derive `False` by applying it to `h`. Type: exact fun hne => hne h"
+  Hint (hidden := true) "The goal `¬ A.det ≠ 0` unfolds to `(A.det ≠ 0) → False`. Assume `hne : A.det ≠ 0` and derive `False` by applying it to `h`. Type: `exact fun hne => hne h`"
   exact fun hne => hne h
 
 Conclusion

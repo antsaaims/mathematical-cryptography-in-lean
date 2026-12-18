@@ -30,7 +30,7 @@ Just like Caesar-cipher arithmetic, this is a finite computation that
 "
 
 Statement : (3 : ZMod 7) * 5 = 1 := by
-  Hint "Concrete ZMod arithmetic — compute and compare. Type: decide"
+  Hint "Concrete ZMod arithmetic — compute and compare. Type: `decide`"
   decide
 
 Conclusion

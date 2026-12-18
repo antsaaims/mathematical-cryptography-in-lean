@@ -40,7 +40,7 @@ Statement {F : Type} [Field F] {m n m' n' : ℕ}
     (A : Matrix (Fin m) (Fin n) F)
     (r : Fin m' → Fin m) (c : Fin n' → Fin n) :
     Matrix.transpose (A.submatrix r c) = (Matrix.transpose A).submatrix c r := by
-  Hint "Use `Matrix.transpose_submatrix`. Type: exact Matrix.transpose_submatrix A r c"
+  Hint "Use `Matrix.transpose_submatrix`. Type: `exact Matrix.transpose_submatrix A r c`"
   exact Matrix.transpose_submatrix A r c
 
 Conclusion

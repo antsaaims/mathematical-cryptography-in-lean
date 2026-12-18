@@ -21,7 +21,8 @@ That last case is the important one: adding a bit to *itself* always gives
 
 ### Your Task
 
-Prove that every bit `a` satisfies `a + a = 0`.
+Prove that every bit `a` satisfies `a + a = 0`. The goal writes this as
+`∀ a : ZMod 2, a + a = 0`: `∀` reads \"for all\".
 
 ### Strategy
 
@@ -35,7 +36,7 @@ TheoremDoc xor_self_zero as "xor_self_zero" in "Algebra"
 
 /-- Every bit is its own additive inverse: `a + a = 0` in `ZMod 2`. -/
 Statement xor_self_zero : ∀ a : ZMod 2, a + a = 0 := by
-  Hint "Only two possible values for `a` — let Lean check them all. Type: decide"
+  Hint "Only two possible values for `a` — let Lean check them all. Type: `decide`"
   decide
 
 Conclusion

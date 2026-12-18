@@ -39,9 +39,9 @@ the k x k block to be nonempty, which `[NeZero k]` supplies).
 Statement {F : Type} [Field F] {n k : ℕ} [NeZero k]
     (r c : Fin k → Fin n) :
     ((0 : Matrix (Fin n) (Fin n) F).submatrix r c).det = 0 := by
-  Hint "First reduce the submatrix of the zero matrix to the zero matrix. Type: rw [Matrix.submatrix_zero]"
+  Hint "First reduce the submatrix of the zero matrix to the zero matrix. Type: `rw [Matrix.submatrix_zero]`"
   rw [Matrix.submatrix_zero]
-  Hint "Now use the fact that a (nonempty) zero matrix has determinant zero, exactly as in Level 2. Type: simp [Matrix.det_zero]"
+  Hint "Now use the fact that a (nonempty) zero matrix has determinant zero, exactly as in Level 2. Type: `simp [Matrix.det_zero]`"
   simp [Matrix.det_zero]
 
 Conclusion

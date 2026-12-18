@@ -46,9 +46,9 @@ DefinitionDoc caesarEncrypt as "caesarEncrypt"
 DefinitionDoc caesarDecrypt as "caesarDecrypt"
 
 Statement (k m : ZMod 26) : caesarDecrypt k (caesarEncrypt k m) = m := by
-  Hint "First unfold both definitions to reveal the ring identity underneath. Type: unfold caesarEncrypt caesarDecrypt"
+  Hint "First unfold both definitions to reveal the ring identity underneath. Type: `unfold caesarEncrypt caesarDecrypt`"
   unfold caesarEncrypt caesarDecrypt
-  Hint "Now this is the same cancellation law you already proved. Type: ring"
+  Hint "Now this is the same cancellation law you already proved. Type: `ring`"
   ring
 
 Conclusion

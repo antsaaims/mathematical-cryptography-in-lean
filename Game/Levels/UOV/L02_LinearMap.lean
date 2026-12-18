@@ -39,7 +39,7 @@ Statement {R : Type} [CommRing R] {M N P : Type}
     [AddCommGroup P] [Module R P]
     (f : M →ₗ[R] N) (g : N →ₗ[R] P) (x : M) :
     (g.comp f) x = g (f x) := by
-  Hint "Use `LinearMap.comp_apply`. Type: exact LinearMap.comp_apply g f x"
+  Hint "Use `LinearMap.comp_apply`. Type: `exact LinearMap.comp_apply g f x`"
   exact LinearMap.comp_apply g f x
 
 Conclusion

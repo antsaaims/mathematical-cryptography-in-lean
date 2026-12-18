@@ -35,7 +35,7 @@ Statement {F : Type} [Field F] {ι : Type} [DecidableEq ι]
     (s : Finset ι) (v r r' : ι → F) (hvs : Set.InjOn v s)
     (heq : Lagrange.interpolate s v r = Lagrange.interpolate s v r') :
     ∀ i ∈ s, r i = r' i := by
-  Hint "Mathlib states this as an iff — take the forward direction. Type: exact (Lagrange.interpolate_eq_iff_values_eq_on r r' hvs).mp heq"
+  Hint "Mathlib states this as an iff — take the forward direction. Type: `exact (Lagrange.interpolate_eq_iff_values_eq_on r r' hvs).mp heq`"
   exact (Lagrange.interpolate_eq_iff_values_eq_on r r' hvs).mp heq
 
 Conclusion

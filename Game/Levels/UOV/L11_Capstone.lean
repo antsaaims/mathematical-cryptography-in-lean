@@ -51,7 +51,7 @@ Statement {F : Type} [Field F] {ι : Type} [DecidableEq ι]
     (s : Finset ι) (v r1 r2 : ι → F) :
     Lagrange.interpolate s v (r1 + r2)
       = Lagrange.interpolate s v r1 + Lagrange.interpolate s v r2 := by
-  Hint "`Lagrange.interpolate s v` is a linear map — every linear map satisfies this. Type: exact map_add (Lagrange.interpolate s v) r1 r2"
+  Hint "`Lagrange.interpolate s v` is a linear map — every linear map satisfies this. Type: `exact map_add (Lagrange.interpolate s v) r1 r2`"
   exact map_add (Lagrange.interpolate s v) r1 r2
 
 Conclusion

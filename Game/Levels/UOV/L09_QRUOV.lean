@@ -35,7 +35,7 @@ Mathlib already has this exact fact — it's essentially the definition.
 
 Statement (F : Type) [Field F] (f : Polynomial F) :
     AdjoinRoot.mk f f = 0 := by
-  Hint "This is Mathlib's own defining fact about `AdjoinRoot`. Type: exact AdjoinRoot.mk_self"
+  Hint "This is Mathlib's own defining fact about `AdjoinRoot`. Type: `exact AdjoinRoot.mk_self`"
   exact AdjoinRoot.mk_self
 
 Conclusion

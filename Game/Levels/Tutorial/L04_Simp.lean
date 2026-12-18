@@ -37,7 +37,7 @@ bookkeeping steps so you can focus on the interesting mathematics.
 "
 
 Statement (n : ℕ) : n + 0 = n := by
-  Hint "The `simp` tactic can close this goal automatically. Type: simp"
+  Hint "The `simp` tactic can close this goal automatically. Type: `simp`"
   simp
 
 Conclusion

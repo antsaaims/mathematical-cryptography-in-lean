@@ -36,7 +36,7 @@ Statement {R M N : Type} [CommRing R]
     (S : M →ₗ[R] M) (F : QuadraticMap R M N)
     (x : M) :
     (F.comp S) x = F (S x) := by
-  Hint "This is the quadratic-map analogue of `LinearMap.comp_apply`. Type: exact QuadraticMap.comp_apply F S x"
+  Hint "This is the quadratic-map analogue of `LinearMap.comp_apply`. Type: `exact QuadraticMap.comp_apply F S x`"
   exact QuadraticMap.comp_apply F S x
 
 Conclusion

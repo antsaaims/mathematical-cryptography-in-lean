@@ -41,9 +41,9 @@ the exponents.
 "
 
 Statement {n : ℕ} (g : ZMod n) (a b : ℕ) : (g ^ a) ^ b = (g ^ b) ^ a := by
-  Hint "Combine each side into a single power using `pow_mul` in reverse. Type: rw [← pow_mul, ← pow_mul]"
+  Hint "Combine each side into a single power using `pow_mul` in reverse. Type: `rw [← pow_mul, ← pow_mul]`"
   rw [← pow_mul, ← pow_mul]
-  Hint "Both sides are now g raised to a product of a and b in some order — finish with `mul_comm`. Type: rw [mul_comm]"
+  Hint "Both sides are now g raised to a product of a and b in some order — finish with `mul_comm`. Type: `rw [mul_comm]`"
   rw [mul_comm]
 
 Conclusion
