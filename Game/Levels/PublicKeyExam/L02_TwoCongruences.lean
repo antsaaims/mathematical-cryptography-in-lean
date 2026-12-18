@@ -28,7 +28,7 @@ congruence by a fixed constant.
 
 Statement (a b c d n : ℕ) (h1 : a ≡ b [MOD n]) (h2 : c ≡ d [MOD n]) :
     a * c ^ 2 ≡ b * d ^ 2 [MOD n] := by
-  Hint (hidden := true) "First raise `h2` to the power 2."
+  Hint (strict := true) (hidden := true) "First raise `h2` to the power 2."
   have hp : c ^ 2 ≡ d ^ 2 [MOD n] := Nat.ModEq.pow 2 h2
   Hint (hidden := true) "Now combine `h1` with the fact you just made — look for a `Nat.ModEq` combinator that multiplies two different congruences together, not just a congruence by a constant."
   exact Nat.ModEq.mul h1 hp

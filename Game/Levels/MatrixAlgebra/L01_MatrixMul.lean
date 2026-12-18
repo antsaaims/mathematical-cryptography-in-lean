@@ -16,7 +16,9 @@ In Mathlib, a matrix with `m` rows and `n` columns over a field `F` is written a
 
 Matrix multiplication is defined as:
 
-$$(AB)_{ij} = \\sum_k A_{ik} B_{kj}$$
+$$
+(AB)_{ij} = \\sum_k A_{ik} B_{kj}
+$$
 
 The identity matrix `1` satisfies `A * 1 = A` and `1 * A = A`.
 

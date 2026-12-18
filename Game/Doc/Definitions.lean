@@ -75,9 +75,9 @@ coefficients in `R`, with a distinguished indeterminate `X`. -/
 DefinitionDoc Polynomial as "R[X]"
 
 /-- `Lagrange.interpolate s v` is the linear map sending a value-function
-`r : ι → F` to the polynomial of degree less than the number of points that
-passes through every point `(v i, r i)` for `i ∈ s`. When the nodes `v i`
-are distinct, it is the unique such polynomial. -/
+`r : ι → F` to a polynomial of degree less than the number of points. When
+the nodes `v i` are distinct, it is the unique such polynomial passing
+through every point `(v i, r i)` for `i ∈ s`. -/
 DefinitionDoc Lagrange.interpolate as "Lagrange.interpolate s v"
 
 /-- `Nat.chineseRemainder` bundles a solution to a simultaneous-congruence

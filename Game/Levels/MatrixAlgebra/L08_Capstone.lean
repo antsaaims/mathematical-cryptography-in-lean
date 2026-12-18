@@ -28,7 +28,9 @@ the invertible/determinant half of the three-way picture, not all of it.
 The **MinRank problem** asks: given matrices $M_1, \\dots, M_k$ and a target rank $r$,
 find scalars $\\lambda_1, \\dots, \\lambda_k$ (not all zero) such that:
 
-$$\\operatorname{rank}\\Big(\\sum_i \\lambda_i M_i\\Big) \\le r$$
+$$
+\\operatorname{rank}\\Big(\\sum_i \\lambda_i M_i\\Big) \\le r
+$$
 
 Merely singular combinations are common; what is unusual, and what an attacker
 looks for, is a combination whose rank is *far* below full. The invertible/singular

@@ -5,7 +5,7 @@ course. It exists so that adding a new level means adding a row here too —
 every tool introduced anywhere in the game should have a teaching level, a
 spaced-retrieval reappearance at least one world later, and an appearance
 in a cumulative exam. See `Game.lean`'s dependency graph for how the course
-branches into independent tracks after the Number Theory Exam.
+branches into three tracks after the Number Theory Exam (UOV World also needs the Secret Sharing Exam).
 
 ## Design principle
 

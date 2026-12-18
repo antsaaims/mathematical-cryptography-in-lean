@@ -13,8 +13,9 @@ Introduction
 ## Putting the Whole Machine Together
 
 Encrypt: `c = m ^ e (mod n)`. Decrypt: `m' = c ^ d (mod n)`. RSA is correct
-exactly when `m' = m` — i.e. `(m ^ e) ^ d ≡ m (mod n)` — for every message
-`m` coprime to `n`, given the key relation `e * d = 1 + k * φ(n)`.
+when `m' = m` — i.e. `(m ^ e) ^ d ≡ m (mod n)` — for every message `m < n`,
+given the key relation `e * d = 1 + k * φ(n)`. This level proves it for every
+message `m` coprime to `n`.
 
 Every piece is now on the table: Level 3's exponent split, Modular
 Arithmetic World's Euler's Theorem, and this world's Level 2 toolkit for
@@ -37,17 +38,17 @@ Statement (n e d k m : ℕ) (hcop : Nat.Coprime m n) (hkey : e * d = 1 + k * n.t
     (m ^ e) ^ d ≡ m [MOD n] := by
   Hint "Combine the two exponents, then substitute the key relation. Type: `rw [← pow_mul, hkey]`"
   rw [← pow_mul, hkey]
-  Hint "Split off the lone `m`, exactly as in Level 3. Type: `have hstep : m ^ (1 + k * n.totient) = m * (m ^ n.totient) ^ k := by ring`"
+  Hint (strict := true) "Split off the lone `m`, exactly as in Level 3. Type: `have hstep : m ^ (1 + k * n.totient) = m * (m ^ n.totient) ^ k := by ring`"
   have hstep : m ^ (1 + k * n.totient) = m * (m ^ n.totient) ^ k := by ring
   Hint "Use `hstep` to rewrite the goal. Type: `rw [hstep]`"
   rw [hstep]
-  Hint "Euler's Theorem: the repeated factor is congruent to 1. Type: `have heuler : m ^ n.totient ≡ 1 [MOD n] := Nat.ModEq.pow_totient hcop`"
+  Hint (strict := true) "Euler's Theorem: the repeated factor is congruent to 1. Type: `have heuler : m ^ n.totient ≡ 1 [MOD n] := Nat.ModEq.pow_totient hcop`"
   have heuler : m ^ n.totient ≡ 1 [MOD n] := Nat.ModEq.pow_totient hcop
-  Hint "Raise `heuler` to the `k`-th power, exactly as in Level 2. Type: `have hpow : (m ^ n.totient) ^ k ≡ 1 ^ k [MOD n] := Nat.ModEq.pow k heuler`"
+  Hint (strict := true) "Raise `heuler` to the `k`-th power, exactly as in Level 2. Type: `have hpow : (m ^ n.totient) ^ k ≡ 1 ^ k [MOD n] := Nat.ModEq.pow k heuler`"
   have hpow : (m ^ n.totient) ^ k ≡ 1 ^ k [MOD n] := Nat.ModEq.pow k heuler
   Hint "Simplify `1 ^ k` to `1`. Type: `rw [one_pow] at hpow`"
   rw [one_pow] at hpow
-  Hint "Multiply `hpow` by `m` on the left, as in Level 2. Type: `have hfinal : m * (m ^ n.totient) ^ k ≡ m * 1 [MOD n] := Nat.ModEq.mul_left m hpow`"
+  Hint (strict := true) "Multiply `hpow` by `m` on the left, as in Level 2. Type: `have hfinal : m * (m ^ n.totient) ^ k ≡ m * 1 [MOD n] := Nat.ModEq.mul_left m hpow`"
   have hfinal : m * (m ^ n.totient) ^ k ≡ m * 1 [MOD n] := Nat.ModEq.mul_left m hpow
   Hint "Simplify `m * 1` to `m` inside `hfinal`, then it's exactly the goal. Type: `rw [mul_one] at hfinal`"
   rw [mul_one] at hfinal

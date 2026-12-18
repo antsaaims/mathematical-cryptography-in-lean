@@ -26,7 +26,7 @@ for natural numbers. So proving it needs only one step: rewrite the exponent.
 
 ### Your Task
 
-Given a commutative monoid `M` (a set with a commutative multiplication and a `1`,
+Given a commutative monoid `M` (a set with an associative, commutative multiplication and a `1`,
 written `[CommMonoid M]`), an element `g`, natural numbers `a b`, and a
 hypothesis `h : a * b = b * a`, prove that `g^(a*b) = g^(b*a)`.
 

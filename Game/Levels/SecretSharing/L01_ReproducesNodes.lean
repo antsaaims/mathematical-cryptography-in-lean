@@ -13,9 +13,9 @@ Introduction
 
 Given a finite set of 'input' points `s`, a way to place them on the number
 line `v : ι → F`, and a target 'output' value at each one, `r : ι → F`,
-Mathlib's `Lagrange.interpolate s v r` builds the polynomial of degree less
-than the number of points that passes through every one of them (unique,
-when the points `v i` are distinct). This is the algebraic
+Mathlib's `Lagrange.interpolate s v r` builds, when the points `v i` are
+distinct, the unique polynomial of degree less than the number of points that
+passes through every one of them. This is the algebraic
 engine of **Shamir's Secret Sharing**.
 
 The most basic thing such a polynomial had better do: actually pass through

@@ -11,7 +11,7 @@ Introduction
 "
 ## Public Key Structure, Now Properly Quadratic
 
-In UOV, the public key is defined as `P = F composed with S`, where `S` is
+In UOV, the public key is defined as $P = F \\circ S$, where `S` is
 an invertible **linear** map and `F` is the **quadratic** central map from
 Level 1, with its type `QuadraticMap R M N`.
 

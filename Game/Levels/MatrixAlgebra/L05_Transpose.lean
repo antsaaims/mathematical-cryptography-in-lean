@@ -17,7 +17,9 @@ flips rows and columns: $(A^\\top)_{ij} = A_{ji}$.
 
 A key identity is:
 
-$$(AB)^\\top = B^\\top A^\\top$$
+$$
+(AB)^\\top = B^\\top A^\\top
+$$
 
 Note the **reversal** of order — this is crucial when manipulating matrix expressions.
 

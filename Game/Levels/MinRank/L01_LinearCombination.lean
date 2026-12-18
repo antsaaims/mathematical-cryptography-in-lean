@@ -13,7 +13,9 @@ Introduction
 
 In the MinRank problem, we work with linear combinations of matrices:
 
-$$M = \\lambda_1 M_1 + \\lambda_2 M_2 + \\dots + \\lambda_k M_k$$
+$$
+M = \\lambda_1 M_1 + \\lambda_2 M_2 + \\dots + \\lambda_k M_k
+$$
 
 In Lean, the sum of two matrices is component-wise, and scalar multiplication
 scales every entry. Lean writes scalar multiplication with `•`: `c • A` is the

@@ -41,7 +41,7 @@ Statement {n : ℕ} (k m1 m2 : Fin n → ZMod 2) :
   funext i
   Hint "Unfold both encryptions to expose the underlying bit arithmetic. Type: `unfold otpEncrypt`"
   unfold otpEncrypt
-  Hint "Regroup the sum so both copies of the key are adjacent. Type: `have step : m1 i + k i + (m2 i + k i) = m1 i + m2 i + (k i + k i) := by ring`"
+  Hint (strict := true) "Regroup the sum so both copies of the key are adjacent. Type: `have step : m1 i + k i + (m2 i + k i) = m1 i + m2 i + (k i + k i) := by ring`"
   have step : m1 i + k i + (m2 i + k i) = m1 i + m2 i + (k i + k i) := by ring
   Hint "Rewrite using `step`, then cancel the two key copies exactly as in Level 1. Type: `rw [step, xor_self_zero, add_zero]`"
   rw [step, xor_self_zero, add_zero]

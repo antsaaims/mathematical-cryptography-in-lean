@@ -27,7 +27,7 @@ In Mathlib, `A.submatrix r c` extracts a submatrix using selector functions
 In the **Minors** model of MinRank, the attacker exploits the fact that if
 $\\operatorname{rank}(M) \\le r$, then all $(r+1) \\times (r+1)$ minors of $M$ are zero. The
 more recent **Support-Minors** model (Bardet et al., ASIACRYPT 2020) factors
-$M = S \\cdot C$ and asks that the $(r+1)$-minors of each row of $M$ stacked on $C$
+$M = S' \\cdot C$ and asks that the $(r+1)$-minors of each row of $M$ stacked on $C$
 vanish; this course does not formalize it.
 
 ### Your Task

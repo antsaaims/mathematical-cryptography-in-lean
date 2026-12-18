@@ -29,7 +29,7 @@ sides by `c`.
 "
 
 Statement (a b c n k : ℕ) (h : a ≡ b [MOD n]) : c * a ^ k ≡ c * b ^ k [MOD n] := by
-  Hint "First raise both sides of `h` to the power `k`. Type: `have hp : a ^ k ≡ b ^ k [MOD n] := Nat.ModEq.pow k h`"
+  Hint (strict := true) "First raise both sides of `h` to the power `k`. Type: `have hp : a ^ k ≡ b ^ k [MOD n] := Nat.ModEq.pow k h`"
   have hp : a ^ k ≡ b ^ k [MOD n] := Nat.ModEq.pow k h
   Hint "Now multiply both sides of `hp` by `c` on the left. Type: `exact Nat.ModEq.mul_left c hp`"
   exact Nat.ModEq.mul_left c hp

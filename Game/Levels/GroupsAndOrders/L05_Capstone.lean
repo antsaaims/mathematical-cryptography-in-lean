@@ -54,7 +54,8 @@ Next: a short **Number Theory Exam** checkpoint spanning this world and
 Modular Arithmetic World, after which the course splits into three
 tracks you can take in any order: **Public-Key Cryptography
 World** (which reuses Modular Arithmetic World's Euler's Theorem and this
-world's group vocabulary to prove RSA and ElGamal correct), **Secret
+world's group vocabulary to prove RSA decryption correct, and the identity
+behind ElGamal), **Secret
 Sharing World**, and **Matrix Algebra World** (leading to UOV and MinRank;
 UOV World also needs the Secret Sharing Exam).
 

@@ -31,7 +31,7 @@ inventory entry, and Euler's Theorem's, say which hypothesis each one takes.
 
 Statement (p a : ℕ) (hp : p.Prime) (h : Nat.Coprime a p) :
     a ^ (p - 1) ≡ 1 [MOD p] := by
-  Hint (hidden := true) "Start from Euler's Theorem for this modulus, as a named intermediate fact. `have he := …` works without writing the statement out; Euler's Theorem needs the coprimality hypothesis `h`."
+  Hint (strict := true) (hidden := true) "Start from Euler's Theorem for this modulus, as a named intermediate fact. `have he := …` works without writing the statement out; Euler's Theorem needs the coprimality hypothesis `h`."
   have he : a ^ p.totient ≡ 1 [MOD p] := Nat.ModEq.pow_totient h
   Hint (hidden := true) "Euler's theorem currently mentions `p.totient`, not `p - 1` — bridge the two by rewriting inside `he` (`rw [...] at he`) with `Nat.totient_prime`, which needs the primality hypothesis `hp`."
   rw [Nat.totient_prime hp] at he

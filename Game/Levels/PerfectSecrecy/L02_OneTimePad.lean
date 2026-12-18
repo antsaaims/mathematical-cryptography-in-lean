@@ -48,7 +48,7 @@ Statement {n : ℕ} (k m : Fin n → ZMod 2) :
   funext i
   Hint "Unfold the definition to expose the underlying bit arithmetic. Type: `unfold otpEncrypt`"
   unfold otpEncrypt
-  Hint "Package Level 1's fact, applied to this key bit, as a named intermediate step. Type: `have hk : k i + k i = 0 := xor_self_zero (k i)`"
+  Hint (strict := true) "Package Level 1's fact, applied to this key bit, as a named intermediate step. Type: `have hk : k i + k i = 0 := xor_self_zero (k i)`"
   have hk : k i + k i = 0 := xor_self_zero (k i)
   Hint "Regroup the sum so the two key copies are adjacent, then use `hk` to cancel them. Type: `rw [add_assoc, hk, add_zero]`"
   rw [add_assoc, hk, add_zero]

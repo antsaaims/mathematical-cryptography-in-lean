@@ -14,7 +14,9 @@ Introduction
 
 For an $n \\times n$ matrix $A$ and scalar $c$:
 
-$$\\det(cA) = c^n \\det(A)$$
+$$
+\\det(cA) = c^n \\det(A)
+$$
 
 This follows because scaling a matrix by $c$ scales every row by $c$,
 and the determinant is multilinear in the rows. (Lean states the exponent

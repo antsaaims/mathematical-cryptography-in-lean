@@ -16,7 +16,9 @@ F consists of quadratic polynomials in the oil and vinegar variables.
 
 A basic identity: for any $a, b$ in a commutative ring,
 
-$$(a + b)^2 = a^2 + 2ab + b^2$$
+$$
+(a + b)^2 = a^2 + 2ab + b^2
+$$
 
 ### Your Task
 
@@ -26,7 +28,9 @@ Prove this identity using `ring`.
 
 The UOV central map has the form:
 
-$$F_k(o, v) = \\sum_{i,j} \\alpha^{(k)}_{ij}\\, o_i v_j + \\sum_{i,j} \\beta^{(k)}_{ij}\\, v_i v_j$$
+$$
+F_k(o, v) = \\sum_{i,j} \\alpha^{(k)}_{ij}\\, o_i v_j + \\sum_{i,j} \\beta^{(k)}_{ij}\\, v_i v_j
+$$
 
 Each component is a quadratic form. Notice there are no $o_i o_j$ terms: once the
 vinegar values $v$ are fixed, each $F_k$ is linear in the oil values $o$, which is

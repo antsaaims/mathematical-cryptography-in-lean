@@ -30,7 +30,8 @@ The middle of the screen shows what you have and what you must prove:
 - The **goal** is the statement to prove. A tactic changes the goal, and the
   level is done when no goal is left.
 
-Each hint ends with the exact command to type after \"Type:\". Each level's
+Most hints end with the exact command to type after \"Type:\"; in the exam
+worlds, you work the command out yourself. Each level's
 closing text also names an **APOS stage** (Action, Process, Object, Schema):
 the stage of learning, from single steps to whole structures, that the level
 practises. Classical Ciphers World explains this framework.

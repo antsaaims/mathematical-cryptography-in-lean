@@ -20,7 +20,9 @@ cryptography:
 Given matrices $M_1, \\dots, M_k \\in \\mathbb{F}^{m \\times n}$ and a target rank $r$,
 find scalars $\\lambda_1, \\dots, \\lambda_k \\in \\mathbb{F}$ (not all zero) such that:
 
-$$\\operatorname{rank}\\Big(\\sum_i \\lambda_i M_i\\Big) \\le r$$
+$$
+\\operatorname{rank}\\Big(\\sum_i \\lambda_i M_i\\Big) \\le r
+$$
 
 ### Cryptographic Significance
 

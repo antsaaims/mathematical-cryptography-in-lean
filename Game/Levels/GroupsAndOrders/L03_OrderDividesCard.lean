@@ -14,8 +14,8 @@ Introduction
 Here is a theorem that is *not* obvious from the definition of order alone:
 in a finite group `G`, the order of every single element `g` evenly
 **divides** the size of the whole group, `Fintype.card G`. This is a
-consequence of Lagrange's Theorem: the powers of `g` form a smaller group
-inside `G` (a *subgroup*), and the size of a subgroup always divides the size
+consequence of Lagrange's Theorem: the powers of `g` form a group inside `G`
+(a *subgroup*, possibly all of `G`), and the size of a subgroup always divides the size
 of the whole group.
 
 ### Your Task

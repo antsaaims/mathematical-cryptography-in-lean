@@ -2,7 +2,7 @@
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/antsaaims/mathematical-cryptography-in-lean)
 
-Learn to write machine-checked proofs *and* a full semester of mathematical cryptography at the same time — no prior experience with either required. Play through guided, bite-sized levels that take you from your very first Lean tactic through classical ciphers, perfect secrecy, number theory, RSA and ElGamal, Shamir secret sharing, and matrix algebra, up to proving the correctness of a real post-quantum signature scheme (UOV) and formalizing the MinRank attack that targets schemes like it.
+Learn to write machine-checked proofs *and* a full semester of mathematical cryptography at the same time — no prior experience with either required. Play through guided, bite-sized levels that take you from your very first Lean tactic through classical ciphers, perfect secrecy, number theory, RSA and ElGamal, Shamir secret sharing, and matrix algebra, up to proving the correctness of a real post-quantum signature scheme (UOV) and the algebra behind MinRank, the problem at the heart of attacks on related multivariate schemes.
 
 Built with [lean4game](https://github.com/leanprover-community/lean4game/), the same engine behind the [Natural Number Game](https://adam.math.hhu.de/).
 

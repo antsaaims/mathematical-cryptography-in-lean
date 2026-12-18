@@ -17,12 +17,16 @@ UOV verification checks: $P(\\sigma) = y$ where $y = H(m)$.
 
 By the structure of the public key ($P = F \\circ S$), this is:
 
-$$F(S(\\sigma)) = y$$
+$$
+F(S(\\sigma)) = y
+$$
 
 During signing, we chose $\\sigma = S^{-1}(o, v)$ where $F(o, v) = y$.
 So $S(\\sigma) = S(S^{-1}(o, v)) = (o, v)$, and thus:
 
-$$P(\\sigma) = F(S(\\sigma)) = F(o, v) = y$$
+$$
+P(\\sigma) = F(S(\\sigma)) = F(o, v) = y
+$$
 
 ### Your Task
 
@@ -49,7 +53,9 @@ Conclusion
 This proves the key step in UOV verification: applying $S$ to $\\sigma = S^{-1}(w)$
 recovers $w$. Combined with $F(w) = y$, this gives:
 
-$$P(\\sigma) = F(S(\\sigma)) = F(w) = y$$
+$$
+P(\\sigma) = F(S(\\sigma)) = F(w) = y
+$$
 
 which is exactly the verification condition!
 

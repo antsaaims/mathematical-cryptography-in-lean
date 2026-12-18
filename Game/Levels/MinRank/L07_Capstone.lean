@@ -17,7 +17,9 @@ $\\lambda_1, \\lambda_2$, not both zero, such that $\\det(\\lambda_1 A + \\lambd
 
 This capstone uses how the determinant **scales** (Level 3):
 
-$$\\det(cA) = c^n \\det(A)$$
+$$
+\\det(cA) = c^n \\det(A)
+$$
 
 When $\\det(A) = 0$ (i.e., $A$ is already singular), then $\\det(cA) = 0$ for any
 scalar $c$: being singular does not depend on scaling.

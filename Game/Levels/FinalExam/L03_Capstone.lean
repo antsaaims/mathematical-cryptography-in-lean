@@ -5,11 +5,11 @@ import Mathlib.Tactic.Common
 World "FinalExam"
 Level 3
 
-Title "Final Capstone: What MinRank Is Really Looking For"
+Title "Final Capstone: Singular Means Not Invertible"
 
 Introduction
 "
-## The Whole Course, in One Contrapositive
+## Where MinRank Starts
 
 MinRank World started from matrices with `det = 0` — the singular case,
 the first step towards the low-rank combinations attackers look for. UOV
@@ -35,7 +35,7 @@ Statement {F : Type} [Field F] {n : ℕ} (A : Matrix (Fin n) (Fin n) F)
     (h : A.det = 0) : ¬ IsUnit A := by
   Hint (hidden := true) "Rewrite twice, as in UOV World, Level 10: first with `Matrix.isUnit_iff_isUnit_det`, then with `isUnit_iff_ne_zero`."
   rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
-  Hint (hidden := true) "The goal `¬ A.det ≠ 0` unfolds to `(A.det ≠ 0) → False`. Assume `hne : A.det ≠ 0` and derive `False` by applying it to `h`. Type: `exact fun hne => hne h`"
+  Hint (hidden := true) "Either `intro hne` and then `exact hne h`, or in one step: the goal `¬ A.det ≠ 0` unfolds to `(A.det ≠ 0) → False`. Assume `hne : A.det ≠ 0` and derive `False` by applying it to `h`. Type: `exact fun hne => hne h`"
   exact fun hne => hne h
 
 Conclusion
