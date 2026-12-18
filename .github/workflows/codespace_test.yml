@@ -1,0 +1,45 @@
+# Checks the devcontainer the way GitHub Codespaces uses it: Codespaces mounts its own volume
+# over the whole of `/workspaces`, so nothing the image puts there survives. The game is copied
+# into an empty volume at `/workspaces/<game>`, built with `post-create.sh`, and the game server
+# is started with `start-server.sh`; the job passes once the server serves the game's data.
+name: Codespace test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.devcontainer/**'
+      - 'lean-toolchain'
+      - '.github/workflows/codespace_test.yml'
+
+jobs:
+  codespace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: build the devcontainer image
+        run: docker build -t game-devcontainer -f .devcontainer/Dockerfile .
+
+      - name: build the game and start the server inside a mounted /workspaces
+        run: |
+          GAME="$(basename "$GITHUB_WORKSPACE")"
+          docker volume create workspaces
+          # an empty volume over /workspaces, as in Codespaces; the repository goes inside it
+          docker run --rm -v workspaces:/workspaces -v "$GITHUB_WORKSPACE":/src:ro --user root \
+            game-devcontainer bash -c "cp -r /src /workspaces/$GAME && chown -R node:node /workspaces"
+          docker run -d --name devcontainer -p 3000:3000 -v workspaces:/workspaces \
+            -e OPENSSL_armcap=0 -w "/workspaces/$GAME" game-devcontainer \
+            bash -c ".devcontainer/post-create.sh && .devcontainer/start-server.sh"
+          url="http://localhost:3000/api/data/local/$GAME/game"
+          for i in $(seq 1 150); do
+            if curl --silent --fail --max-time 5 "$url" | grep -q '"worlds"'; then
+              echo "The game server serves the game: $url"; exit 0
+            fi
+            if [ "$(docker inspect -f '{{.State.Running}}' devcontainer)" != true ]; then break; fi
+            sleep 20
+          done
+          echo "The game server did not serve the game." >&2
+          docker logs devcontainer 2>&1 | tail -80
+          exit 1

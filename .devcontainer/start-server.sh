@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts the game server (leangame), which the Dockerfile installs next to the game, at
+# Starts the game server (leangame), which the Dockerfile installs in the home folder, at
 # http://localhost:3000. Runs when VS Code connects to the devcontainer. Stop it with Ctrl+C
 # and start it again with `.devcontainer/start-server.sh`.
 set -euo pipefail
@@ -16,5 +16,7 @@ fi
 
 echo "Starting the game server, the game will be at $URL"
 echo "After changing the game, run \`lake build\` and reload the page."
-cd /workspaces/leangame
+# The server serves `local/<folder>` from the folder it is installed in, so link the game there.
+ln -sfn "$GAME_DIR" "$HOME/$(basename "$GAME_DIR")"
+cd "$HOME/leangame"
 exec npm start
