@@ -13,12 +13,17 @@ Introduction
 
 Given a finite set of 'input' points `s`, a way to place them on the number
 line `v : ι → F`, and a target 'output' value at each one, `r : ι → F`,
-Mathlib's `Lagrange.interpolate s v r` builds the (unique, lowest-degree)
-polynomial passing through every one of those points. This is the algebraic
+Mathlib's `Lagrange.interpolate s v r` builds the polynomial of degree less
+than the number of points that passes through every one of them (unique,
+when the points `v i` are distinct). This is the algebraic
 engine of **Shamir's Secret Sharing**.
 
 The most basic thing such a polynomial had better do: actually pass through
 the points it was built from.
+
+Reading the goal: `ι` is just a type of labels for the participants,
+`s : Finset ι` is a finite set of those labels, and `hvs : Set.InjOn v s`
+says the nodes `v i` are distinct for `i ∈ s`.
 
 ### Your Task
 

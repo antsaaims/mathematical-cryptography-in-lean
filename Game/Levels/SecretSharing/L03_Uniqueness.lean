@@ -5,16 +5,17 @@ import Mathlib.Tactic.Common
 World "SecretSharing"
 Level 3
 
-Title "The Shares Determine the Secret"
+Title "The Polynomial Determines the Shares"
 
 Introduction
 "
 ## No Two Different Answers
 
-Level 1 showed the interpolating polynomial fits its input data. Here is
-the fact that makes secret sharing *secure* rather than just *convenient*:
-if two value-functions `r` and `r'` happen to interpolate to the exact same
-polynomial, they must have agreed at every single input point all along.
+Level 1 showed the interpolating polynomial fits its input data. Here is a
+consistency fact: two different lists of values never give the same
+interpolating polynomial. If two value-functions `r` and `r'` happen to
+interpolate to the exact same polynomial, they must have agreed at every
+single input point all along.
 There's no way for two genuinely different sets of shares to reconstruct
 the same polynomial by coincidence.
 
@@ -26,7 +27,8 @@ polynomial, prove they agree at every point of `s`.
 ### Strategy
 
 Mathlib already packages this as an if-and-only-if; you only need one
-direction of it.
+direction of it. For an iff `h : P ↔ Q`, `h.mp` is its left-to-right
+direction, `P → Q`.
 "
 
 Statement {F : Type} [Field F] {ι : Type} [DecidableEq ι]
@@ -41,9 +43,8 @@ Conclusion
 The map from 'values at the nodes' to 'the interpolating polynomial' is
 injective. This is the same spine idea you formalized for the one-time pad
 (a unique key for every message/ciphertext pair) and for the Caesar/
-substitution ciphers (an invertible map) — reappearing here as: a
-polynomial's values at enough points pin it down completely, with no room
-for ambiguity.
+substitution ciphers (an invertible map) — reappearing here as: the
+interpolating polynomial remembers the values it was built from.
 
 **APOS stage:** Object — treating 'the interpolating polynomial' as a
 single well-defined object determined by, and determining, its input data.

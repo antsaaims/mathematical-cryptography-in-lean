@@ -19,9 +19,8 @@ participant `i` at their own point `v i ≠ 0`.
 ### Your Task
 
 Confirm the simplest case: if the 'secret polynomial' is just the constant
-polynomial `C secret` (a Shamir scheme with no participants at all needed —
-everyone would see the secret directly), evaluating it at `0` gives back
-`secret`.
+polynomial `C secret` (threshold 1: every single share already equals the
+secret), evaluating it at `0` gives back `secret`.
 
 ### Strategy
 

@@ -12,21 +12,19 @@ Welcome to **Secret Sharing World**!
 
 ## A Different Algebraic Object Entirely
 
-Every previous world (except Matrix Algebra) worked inside `ZMod n` or a
-group. This world's object is a **polynomial** — and the protocol it
+Most of the course so far worked inside `ZMod n` or a group. This world's object is a **polynomial** — and the protocol it
 builds, Shamir's Secret Sharing (Smart Chapter 23), is the first one where
 'the algebra' and 'the cryptography' are almost the same sentence: a
 secret is hidden as a polynomial's constant term precisely because *not
-enough points* leaves a polynomial's other coefficients — including that
-one — completely undetermined.
+enough points* leave that constant term completely undetermined.
 
 ### This World
 
 You will:
 1. Prove Lagrange interpolation reproduces its own input data (Action).
 2. Confirm your algebra tools transfer to the ring of polynomials (Process).
-3. Prove shares uniquely determine the interpolated polynomial — the
-   security argument (Object).
+3. Prove the interpolated polynomial determines the shares: different
+   shares never give the same polynomial (Object).
 4. Name 'the secret' precisely, as evaluation at `0` (Object).
 5. Prove Shamir's reconstruction procedure actually recovers the dealer's
    secret: a capstone Schema (Schema).

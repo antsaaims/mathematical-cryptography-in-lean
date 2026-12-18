@@ -58,27 +58,28 @@ Conclusion
 "
 Congratulations — you've completed the Public-Key Cryptography World!
 
-You proved RSA correct: decryption really does recover the original
-message, for a real (if tiny) reason — Euler's Theorem, the same fact you
-proved a full world ago, now doing the actual work of cancelling the
-`k * φ(n)` part of the exponent down to a single `m`.
+You proved RSA correct for every message coprime to `n`: decryption really
+does recover the original message, and the reason is Euler's Theorem, the
+same fact you proved a full world ago, now doing the actual work of
+cancelling the `k * φ(n)` part of the exponent down to a single `m`. For
+`n = p * q` with distinct primes, RSA is also correct for the few messages
+that share a factor with `n`; that case uses the Chinese Remainder Theorem
+and is not formalized here.
 
-Read this exact proof right-to-left with `e` and `d` swapped, and you have
-RSA **signatures** for free: sign with the private exponent `d`, verify
+Swap `e` and `d` in this proof, and you have RSA **signatures** for free: sign with the private exponent `d`, verify
 with the public exponent `e` — `e * d = d * e`, so the same identity
 proves signature verification is correct too. This is *textbook* RSA
 signing, correct as far as it goes; real deployments never sign a raw
-message this way, because the identity you just proved is also exactly why
-naive RSA signatures are forgeable (an attacker can multiply signatures
-together the same way ciphertexts multiply in Modular Arithmetic World's
-homomorphism level). Real systems hash and pad the message first (schemes
-like PKCS#1 or PSS) precisely to break that multiplicative structure — a
+message this way: because powers respect products (Modular Arithmetic
+World, Level 4), naive RSA signatures are forgeable (an attacker can
+multiply signatures together the same way ciphertexts multiply). Real
+systems hash and pad the message first (such as PKCS#1 v1.5 or PSS) precisely to break that multiplicative structure — a
 security fix this course doesn't formalize, layered on top of the
 correctness fact you just did.
 
 Next: a short **Public-Key Exam** checkpoint, after which you're free to
 continue to **Secret Sharing World** or **Matrix Algebra World** — both
-independent tracks you may already have started.
+tracks you may already have started.
 
 **APOS stage:** Schema — Euler's Theorem, the exponent-split identity, and
 the congruence toolkit, synthesized into one complete correctness proof.

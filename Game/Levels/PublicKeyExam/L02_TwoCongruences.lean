@@ -11,9 +11,8 @@ Introduction
 "
 ## Checkpoint: The ModEq Toolkit
 
-Public-Key Cryptography World's toolkit level combined a congruence with
-*itself* (the same `a ≡ b` used for both the power step and the
-multiplication step). This time, you're given two genuinely *different*
+Public-Key Cryptography World's toolkit level used a *single* congruence
+(raised to a power, then multiplied by a constant). This time, you're given two genuinely *different*
 congruences to combine into one.
 
 ### Your Task
@@ -31,7 +30,7 @@ Statement (a b c d n : ℕ) (h1 : a ≡ b [MOD n]) (h2 : c ≡ d [MOD n]) :
     a * c ^ 2 ≡ b * d ^ 2 [MOD n] := by
   Hint (hidden := true) "First raise `h2` to the power 2."
   have hp : c ^ 2 ≡ d ^ 2 [MOD n] := Nat.ModEq.pow 2 h2
-  Hint (hidden := true) "Now combine `h1` and `hp` — look for a `Nat.ModEq` combinator that multiplies two different congruences together, not just a congruence by a constant."
+  Hint (hidden := true) "Now combine `h1` with the fact you just made — look for a `Nat.ModEq` combinator that multiplies two different congruences together, not just a congruence by a constant."
   exact Nat.ModEq.mul h1 hp
 
 Conclusion

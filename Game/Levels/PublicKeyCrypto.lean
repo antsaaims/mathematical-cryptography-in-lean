@@ -13,14 +13,14 @@ Welcome to **Public-Key Cryptography World**!
 ## Where Modular Arithmetic Was Always Headed
 
 Every tool from Modular Arithmetic World and Groups and Orders World was
-building toward this: proving that real public-key schemes — RSA and
-ElGamal — are actually correct, following Bellare–Rogaway Chapters 10–11
+building toward this: proving that RSA decryption is correct, and the
+identity behind ElGamal decryption, following Bellare–Rogaway Chapters 10–11
 and Smart Chapters 11 and 14.
 
 ### This World
 
 You will:
-1. Check a genuine (if tiny) RSA key pair by hand (Action).
+1. Check a genuine (if tiny) RSA key pair by computation (Action).
 2. Build a small toolkit for carrying congruences through powers and
    products (Process).
 3. Isolate the exponent-splitting algebra RSA's correctness proof needs,

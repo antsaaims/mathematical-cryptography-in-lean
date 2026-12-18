@@ -13,7 +13,8 @@ Introduction
 ## Reconstruction Recovers the Secret
 
 Here is the full scheme. A dealer picks a secret polynomial `P` of degree
-less than `t = #s` and hands participant `i ∈ s` the share `P.eval (v i)`.
+less than `t` and hands each participant `i` the share `P.eval (v i)`. Let
+`s` be any `t` of the participants (so `t = #s`).
 Anyone holding all `t` shares reconstructs a polynomial via
 `Lagrange.interpolate`; because `P` itself has degree less than `t`, that
 reconstruction must land back on `P` exactly — a low-degree polynomial is
@@ -23,8 +24,9 @@ not against the original `P`). Reading off the secret is then just
 evaluating that reconstructed polynomial at `0`.
 
 A genuinely low-degree polynomial being unrecoverable from *fewer* than `t`
-points (Shamir's actual privacy guarantee: with only `t - 1` shares, every
-possible secret remains equally consistent with what you've seen) is a real
+points (Shamir's actual privacy guarantee, for a finite field, nonzero
+points `v i` and coefficients chosen at random: with only `t - 1` shares,
+every possible secret remains equally consistent with what you've seen) is a real
 and standard fact about polynomials of bounded degree — but it isn't one
 this course formalizes. What you've proved so far, and what this capstone
 finishes, is the *correctness* half of the scheme: `t` shares always
@@ -53,7 +55,7 @@ Statement {F : Type} [Field F] {ι : Type} [DecidableEq ι]
     (s : Finset ι) (v : ι → F) (P : Polynomial F)
     (hvs : Set.InjOn v s) (hdeg : P.degree < s.card) :
     Polynomial.eval 0 (Lagrange.interpolate s v (shamirShares P v)) = shamirSecret P := by
-  Hint "Level 1 already says each share is `P.eval (v i)` by definition — every value `eval_f` needs is `rfl`. Type: rw [← Lagrange.eq_interpolate_of_eval_eq (shamirShares P v) hvs hdeg (fun i _ => rfl)]"
+  Hint "The lemma's last argument is a proof that each share is `P.eval (v i)`. By the definition of `shamirShares` that holds for every `i`, so the proof is just `rfl`, written `fun i _ => rfl`. Type: rw [← Lagrange.eq_interpolate_of_eval_eq (shamirShares P v) hvs hdeg (fun i _ => rfl)]"
   rw [← Lagrange.eq_interpolate_of_eval_eq (shamirShares P v) hvs hdeg (fun i _ => rfl)]
   Hint "The goal is now exactly the definition of `shamirSecret`. Type: rfl"
   rfl
@@ -78,7 +80,8 @@ UOV Worlds have given you something worth splitting.
 
 Next: a short **Secret Sharing Exam** checkpoint, after which you're free
 to continue to **Public-Key Cryptography World** or **Matrix Algebra
-World** — both independent tracks you may already have started.
+World** — both tracks you may already have started. The Secret Sharing
+Exam also unlocks **UOV World**, once Matrix Algebra World is done.
 
 **APOS stage:** Schema — Levels 1 and 4, synthesized (via the degree bound
 that makes reconstruction unique) into the full correctness statement of a
