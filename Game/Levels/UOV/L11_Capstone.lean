@@ -15,9 +15,9 @@ Introduction
 hold a UOV signing key — no single party ever sees the whole secret map
 `S` — and still jointly produce a valid signature. The full protocol
 handles matrix inversion (Level 10's invertibility, computed *without*
-reassembling the key) across several parties; the mathematical fact making
-any of it possible at all is one you've already proved, in a different
-world entirely.
+reassembling the key) across several parties; one ingredient of it, the
+linearity of interpolation, was already in front of you in a different
+world.
 
 Secret Sharing World's `Lagrange.interpolate s v` is a **linear map**
 (`(ι → F) →ₗ[F] F[X]`) — you saw this in its type signature without it
@@ -73,7 +73,7 @@ most of its effort on, and this course doesn't formalize them.
 This is also the payoff of everything since Level 1: 'quadratic map from a
 matrix' (Level 1), 'invertible iff nonzero determinant' (Level 10), and
 'linear maps distribute over addition' (this level) are three real
-ingredients of a 2026 research protocol — built from tools no more advanced than what a first course in
+ingredients of a current research protocol — built from tools no more advanced than what a first course in
 linear algebra already gives you.
 
 **MinRank World** is this game's other track out of Matrix Algebra World —
@@ -83,8 +83,7 @@ Exam), the same matrices you just used to defend a signature scheme
 reappear as an *attacker's* tool in the **Final Exam**.
 
 **APOS stage:** Schema — a fact from Secret Sharing World, applied to
-UOV's signing key, synthesizing both worlds into one protocol-level
-guarantee.
+UOV's signing key, connecting both worlds through one shared linear fact.
 "
 
 NewTheorem map_add

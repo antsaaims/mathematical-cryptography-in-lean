@@ -17,7 +17,8 @@ A fundamental property of the determinant is:
     det(A * B) = det(A) * det(B)
 
 This means the determinant is a **group homomorphism** from the general linear group
-GL_n(F) to the multiplicative group F*.
+$\\mathrm{GL}_n(F)$ of invertible matrices to the multiplicative group $F^*$ of nonzero
+scalars.
 
 ### Your Task
 
@@ -29,9 +30,10 @@ Use the lemma `Matrix.det_mul`, which states `(A * B).det = A.det * B.det`.
 
 ### Cryptographic Context
 
-In **UOV**, the public key is P = S * F * T where S, T are invertible
-and F is the central map. The multiplicativity of the determinant lets us reason
-about the structure of P by decomposing it into its factors.
+In **UOV**, each public polynomial has a matrix of the form $P_i = S^\\top F_i S$,
+with $S$ the secret invertible matrix and $F_i$ a matrix of the secret central map.
+Multiplicativity gives $\\det(P_i) = \\det(S)^2 \\det(F_i)$, and a product of invertible
+matrices is invertible.
 "
 
 Statement {F : Type} [Field F] {n : ℕ}

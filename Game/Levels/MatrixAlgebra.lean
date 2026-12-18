@@ -18,15 +18,15 @@ In multivariate and algebraic cryptography, matrices over finite fields are ever
 - **UOV**: The public key is derived from a structured system of quadratic polynomials,
   which can be represented using matrices.
 - **MinRank**: The problem of finding a low-rank linear combination of given matrices.
-- **Support-Minor**: Extends MinRank using minors (determinants of submatrices).
+- **Minors**: rank conditions written with minors (determinants of square submatrices),
+  the basis of algebraic attacks on MinRank.
 
 This world teaches you how to work with matrices in Mathlib: multiplication, determinants,
 transpose, rank, and submatrices. We follow the APOS pedagogical framework.
 
 Matrices over a field are a genuinely richer algebraic object than the commutative
 ring `ZMod n` you worked with in Modular Arithmetic World: matrix multiplication is
-*not* commutative in general, which is exactly the extra structure UOV and MinRank
-exploit as a cryptographic trapdoor.
+*not* commutative in general, so the order of factors will matter.
 
 ### Prerequisites
 

@@ -12,8 +12,9 @@ Introduction
 ## Shrinking the Public Key
 
 UOV's public key is, at heart, a large block of field elements — one whole
-matrix per output coordinate. **QR-UOV** (a 2024–2026 NIST-competition
-variant, studied in Varjabedian's thesis, Ch. 4) shrinks this by building
+matrix per output coordinate. **QR-UOV** (Furue, Ikematsu, Kiyomura and
+Takagi, ASIACRYPT 2021; a third-round candidate in NIST's process for
+additional signatures; also studied in Varjabedian's thesis, Ch. 4) shrinks this by building
 large blocks out of a small number of elements of a **quotient ring**
 `F[X] / (f(X))`, for a fixed polynomial `f`, instead of listing every entry
 independently.
@@ -43,7 +44,7 @@ Conclusion
 object `ZMod n` and `Polynomial F` were — built to order so that `f` has a
 root. QR-UOV's actual parameter selection and security analysis (how large
 `f` needs to be, which attacks a *structured* public key becomes newly
-vulnerable to) is 2026-frontier research, well beyond what this course
+vulnerable to) is active research, well beyond what this course
 formalizes — but the ring it all runs on is exactly this one, and exactly
 this concrete.
 

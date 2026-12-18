@@ -13,10 +13,9 @@ Introduction
 
 In UOV, the public key is defined as `P = F composed with S`, where `S` is
 an invertible **linear** map and `F` is the **quadratic** central map from
-Level 1 — this time, with `F` given its correct type, `QuadraticMap R M N`,
-rather than being (incorrectly) treated as linear.
+Level 1, with its type `QuadraticMap R M N`.
 
-For verification, we need: `P(sigma) = F(S(sigma))`. Composing a quadratic
+For verification, we need: $P(\\sigma) = F(S(\\sigma))$. Composing a quadratic
 map with a linear map on the input side is exactly `QuadraticMap.comp`.
 
 ### Your Task
@@ -43,12 +42,12 @@ Statement {R M N : Type} [CommRing R]
 Conclusion
 "
 This is the fundamental identity underlying UOV verification:
-`P(sigma) = F(S(sigma))` — and unlike Level 4's version of this composition
+$P(\\sigma) = F(S(\\sigma))$ — and unlike Level 2's version of this composition
 fact, `F` is genuinely quadratic here, exactly matching Level 3's
 description of UOV's central map.
 
-The public key `P` is applied to the signature `sigma`, which equals
-applying the secret linear map `S` first, then the central quadratic map `F`.
+The public key $P$ is applied to the signature $\\sigma$, which equals
+applying the secret linear map $S$ first, then the central quadratic map $F$.
 
 **APOS stage:** Object — the public key `P` itself is now treated as one
 first-class object (a composition), not merely a sequence of steps to perform.

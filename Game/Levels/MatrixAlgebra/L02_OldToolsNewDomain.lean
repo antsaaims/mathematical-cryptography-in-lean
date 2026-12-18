@@ -37,8 +37,8 @@ Statement {F : Type} [Field F] {m n : ℕ}
 
 Conclusion
 "
-Nothing about matrices required a new tactic here — `ring` closed the goal
-exactly as it did back in Tutorial World, because underneath the matrix
+Only `show` was new here — `ring` did the work, exactly as it did back in
+Tutorial World, because underneath the matrix
 notation, this was always a statement about ordinary field addition.
 
 The new *object* (a matrix) doesn't retire your old tools; it just gives them

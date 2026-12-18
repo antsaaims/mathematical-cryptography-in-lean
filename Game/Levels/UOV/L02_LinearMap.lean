@@ -11,7 +11,7 @@ Introduction
 "
 ## Linear Maps in Lean
 
-In UOV, the secret transformation S is an invertible linear map on F^n.
+In UOV, the secret transformation $S$ is an invertible linear map on $\\mathbb{F}_q^n$.
 In Mathlib, a linear map from module `M` to module `N` is `M →ₗ[R] N`
 (read: linear map from M to N).
 
@@ -20,9 +20,9 @@ then `g`).
 
 ### Cryptographic Context
 
-In UOV, the public key is P = F composed with S. Here, S is a
-linear map and F is a quadratic map. The composition F composed with S
-means: first apply S to the input, then apply F.
+In UOV, the public key is $P = F \\circ S$. Here, $S$ is a linear map and $F$ is a
+quadratic map. The composition $F \\circ S$ means: first apply $S$ to the input,
+then apply $F$.
 
 ### Your Task
 

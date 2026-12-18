@@ -16,8 +16,8 @@ A **submatrix** is formed by selecting subsets of rows and columns from a matrix
 In Mathlib, `A.submatrix rowSub colSub` extracts the submatrix using functions
 `rowSub : Fin m' → Fin m` and `colSub : Fin n' → Fin n`.
 
-The **minor** of a matrix is the determinant of a square submatrix. Minors are
-fundamental in the **Support-Minor** cryptographic model.
+A **minor** of a matrix is the determinant of a square submatrix. Minors are
+fundamental in the algebraic models of the MinRank problem.
 
 ### Your Task
 
@@ -30,8 +30,9 @@ Use the lemma `Matrix.transpose_submatrix`.
 
 ### Cryptographic Context
 
-In the **Support-Minor** model, an attacker tries to recover the secret key by finding
-linear dependencies among minors of the public-key matrices. Understanding how
+A matrix has rank at most `r` exactly when all its `(r+1) × (r+1)` minors vanish. The
+**Minors** model of MinRank turns this into polynomial equations, and the more recent
+**Support-Minors** model (Bardet et al., 2020) refines it. Understanding how
 submatrices interact with transpose is essential for manipulating these structures.
 "
 
@@ -44,8 +45,8 @@ Statement {F : Type} [Field F] {m n m' n' : ℕ}
 
 Conclusion
 "
-Submatrices and minors are the mathematical objects underlying the Support-Minor
-attack model. By treating a submatrix as a first-class object (not just a computation),
+Submatrices and minors are the mathematical objects underlying the algebraic
+models of MinRank. By treating a submatrix as a first-class object (not just a computation),
 we enter the **Object** stage of APOS theory.
 
 **APOS stage:** Object — submatrix extraction treated as a manipulable

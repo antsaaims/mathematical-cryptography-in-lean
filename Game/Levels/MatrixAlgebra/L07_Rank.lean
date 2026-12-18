@@ -39,9 +39,9 @@ Statement {F : Type} [Field F] {n : ℕ} :
 Conclusion
 "
 The identity matrix has full rank `n` — exactly as many independent rows as
-it has rows at all. Recall from Level 3 that `det(1) = 1` too: these are two
-different ways of saying the same thing about the identity, a connection
-this world's capstone makes precise.
+it has rows at all. Recall from Level 3 that `det(1) = 1` too: both say the
+identity is as far from singular as a matrix can be. This world's capstone
+formalizes one link between them: invertibility and the determinant.
 
 In **MinRank**, the whole attack is about finding matrix combinations whose
 rank *drops* — the opposite of what you just proved about the identity.

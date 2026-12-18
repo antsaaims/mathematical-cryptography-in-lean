@@ -12,15 +12,20 @@ Introduction
 ## What 'Quadratic' Actually Means
 
 UOV's central map `F` is described as 'quadratic' — but so far in this
-course, every map you've formalized (Modular Arithmetic's homomorphisms,
-Matrix Algebra's transposes) has been *linear*. Quadratic is different, and
+course, the maps on vectors and matrices you've met (such as Matrix
+Algebra's transposes) have been *linear*. Quadratic is different, and
 Mathlib makes the difference precise: a quadratic map `Q` comes from a
 **bilinear** map `B : M →ₗ[R] M →ₗ[R] N` (a matrix, in coordinates) by
 plugging the *same* input into both of its slots: `Q x = B x x`.
 
-This is also exactly why a quadratic map can't be a `LinearMap`: doubling
-`x` doesn't double `B x x`, it quadruples it (`B (2x) (2x) = 4 * B x x`),
-which breaks linearity outright.
+This is also why a quadratic map is usually not a `LinearMap`: scaling `x`
+by `a` scales `B x x` by `a²`, not by `a` (`B (a • x) (a • x) = a² • B x x`).
+Over a field with more than two elements, that is not linear in general.
+
+Reading the goal: a **module** over `R` (`[Module R M]`) is what a vector
+space is called when the scalars `R` need not form a field; read it as
+\"vector space over `R`\". `M →ₗ[R] N` is the type of `R`-linear maps from
+`M` to `N`, met properly in the next level.
 
 ### Your Task
 
@@ -42,13 +47,13 @@ Conclusion
 "
 UOV's central map `F` is, underneath the oil-and-vinegar description, a
 collection of these `B x x` expressions — one bilinear (matrix-representable)
-form per output coordinate. This is precisely the object the MinRank attack
-targets: it searches for a low-rank linear combination of the *matrices*
-representing these bilinear forms.
+form per output coordinate. MinRank attacks on related multivariate schemes,
+such as Rainbow, search for a low-rank linear combination of the *symmetric*
+matrices attached to such quadratic forms.
 
 **APOS stage:** Action — a single defining fact, establishing the vocabulary
 the rest of this world (and MinRank World) builds on.
 "
 
-NewDefinition LinearMap.BilinMap
+NewDefinition LinearMap.BilinMap QuadraticMap
 NewTheorem LinearMap.BilinMap.toQuadraticMap_apply

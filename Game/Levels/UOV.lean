@@ -19,33 +19,39 @@ Welcome to the **UOV World**!
 ## The UOV Signature Scheme
 
 **UOV** (Unbalanced Oil and Vinegar) is a multivariate quadratic signature scheme
-proposed by Patarin (1997). It is a leading candidate for post-quantum signatures.
+proposed by Kipnis, Patarin and Goubin (1999), after Patarin's original, balanced
+Oil and Vinegar scheme (1997) was broken by Kipnis and Shamir (1998). UOV and its
+variants MAYO, QR-UOV and SNOVA are among the nine third-round candidates in NIST's
+process for additional post-quantum signatures (May 2026).
 
 ### How UOV Works
 
-1. **Secret Key**: A quadratic map F : F^o x F^v -> F^o
-   (the central map) that is easy to invert: given a target y and
-   vinegar values v, solve for oil values o.
+Work over a finite field $\\mathbb{F}_q$, with $n = o + v$ variables: $o$ **oil**
+variables and $v$ **vinegar** variables.
 
-2. **Public Key**: P = F composed with S where S is a secret
-   invertible linear map. P is a system of o quadratic equations
-   in n = o + v variables.
+1. **Secret key**: an invertible linear map $S$ on $\\mathbb{F}_q^n$, and a central map
+   $F : \\mathbb{F}_q^n \\to \\mathbb{F}_q^o$ made of $o$ quadratic polynomials with
+   **no oil × oil terms**. Fix the vinegar values, and $F$ becomes *linear* in the
+   oil values, so it is easy to invert. This is the trapdoor.
 
-3. **Signing**: To sign m, hash to get y = H(m) in F^o. Choose random
-   vinegar v, solve F(o, v) = y for o, then output sigma = S^{-1}(o, v).
+2. **Public key**: $P = F \\circ S$, a system of $o$ quadratic equations in $n$
+   variables, in which $S$ hides the oil/vinegar structure.
 
-4. **Verification**: Check P(sigma) = y, i.e., H(m).
+3. **Signing**: to sign $m$, hash it to $y = H(m) \\in \\mathbb{F}_q^o$. Choose random
+   vinegar values $v$ and solve the linear system $F(o, v) = y$ for $o$ (if it has no
+   solution, pick new vinegar values), then output $\\sigma = S^{-1}(o, v)$.
 
-The key property is that P = F composed with S implies
-P(sigma) = F(S(sigma)).
+4. **Verification**: check $P(\\sigma) = y$.
+
+The key property is that $P = F \\circ S$ implies $P(\\sigma) = F(S(\\sigma))$.
 
 ### This World
 
 You will prove the correctness of UOV step by step, starting from what
 'quadratic' actually means (as opposed to linear), through linear maps,
 composition, and invertibility, to the full verification identity — then
-go further than a first course usually does: a 2026 NIST-competition
-variant (QR-UOV), an invertibility fact real threshold protocols depend on,
+go further than a first course usually does: a variant in NIST's current
+third round (QR-UOV), an invertibility fact real threshold protocols depend on,
 and a capstone connecting this world back to Secret Sharing World's
 mathematics.
 

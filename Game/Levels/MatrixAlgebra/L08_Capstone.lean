@@ -7,7 +7,7 @@ import Mathlib.Tactic.Common
 World "MatrixAlgebra"
 Level 8
 
-Title "Capstone: The Rank-Determinant Connection"
+Title "Capstone: Invertibility and the Determinant"
 
 Introduction
 "
@@ -25,14 +25,14 @@ the invertible/determinant half of the three-way picture, not all of it.
 
 ### Cryptographic Significance
 
-The **MinRank problem** asks: given matrices M_1, ..., M_k and a target rank r,
-find scalars lambda_1, ..., lambda_k (not all zero) such that:
+The **MinRank problem** asks: given matrices $M_1, \\dots, M_k$ and a target rank $r$,
+find scalars $\\lambda_1, \\dots, \\lambda_k$ (not all zero) such that:
 
-    rank(Sum lambda_i M_i) <= r
+$$\\operatorname{rank}\\Big(\\sum_i \\lambda_i M_i\\Big) \\le r$$
 
-An attacker who finds such a combination has found a *non-generic*, structured
-linear combination — exactly what the invertible/singular boundary you're
-about to formalize is used to detect.
+Merely singular combinations are common; what is unusual, and what an attacker
+looks for, is a combination whose rank is *far* below full. The invertible/singular
+boundary you're about to formalize is the first step of that scale.
 
 ### Your Task
 
@@ -43,7 +43,8 @@ determinant.
 ### Strategy
 
 `Matrix.isUnit_iff_isUnit_det` says a matrix is a unit exactly when its
-determinant is. Apply it to the (already-known) fact that `1` is a unit.
+determinant is. Apply it to the (already-known) fact that `1` is a unit. It is an
+iff `h : P ↔ Q`, and `h.mp` is its left-to-right direction, `P → Q`.
 "
 
 Statement {F : Type} [Field F] {n : ℕ} :
@@ -56,22 +57,20 @@ Conclusion
 Congratulations! You have completed the Matrix Algebra World.
 
 You now understand matrices, determinants, transposes, rank, and submatrices —
-the fundamental objects of algebraic cryptography. The invertible/nonzero-
-determinant equivalence you just formalized (and the full-rank equivalence
-this course states but doesn't prove) is the mathematical foundation of the
-MinRank and Support-Minor attacks: they search for combinations that *fail*
-this equivalence in a structured way.
+the fundamental objects of algebraic cryptography. The invertible/unit-determinant
+equivalence you just used (and the full-rank equivalence this course states but
+doesn't prove) is where MinRank attacks start: they search for combinations that
+are far from invertible, because their rank is very low.
 
 Next: **MinRank World** unlocks now — it needs only this world. **UOV World**
-also unlocks from here, but its final capstone additionally needs the
-Secret Sharing Exam, so start that independent track too if you haven't.
-MinRank formalizes the attack that targets schemes like the one UOV proves
-correct.
+unlocks once you have also finished the Secret Sharing Exam, so start that track
+too if you haven't. MinRank World studies the problem behind attacks on related
+multivariate schemes such as HFE and Rainbow.
 
-**APOS stage:** Schema — combining the determinant (Levels 1–4), transpose and
-submatrix (Levels 5–6), and rank (Level 7) material from this world into the
-invertible/determinant equivalence (the full-rank equivalence remains stated,
-not formalized).
+**APOS stage:** Schema — the matrices and determinants of this world, brought
+together in the invertible/determinant equivalence (the full-rank equivalence
+remains stated, not formalized).
 "
 
+NewDefinition IsUnit
 NewTheorem Matrix.isUnit_iff_isUnit_det isUnit_one

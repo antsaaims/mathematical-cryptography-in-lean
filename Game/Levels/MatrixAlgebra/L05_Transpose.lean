@@ -13,11 +13,11 @@ Introduction
 ## Matrix Transpose
 
 The **transpose** of a matrix `A`, written `Aᵀ` in Mathlib (or `Matrix.transpose A`),
-flips rows and columns: (A^T)_ij = A_ji.
+flips rows and columns: $(A^\\top)_{ij} = A_{ji}$.
 
 A key identity is:
 
-    (A * B)^T = B^T * A^T
+$$(AB)^\\top = B^\\top A^\\top$$
 
 Note the **reversal** of order — this is crucial when manipulating matrix expressions.
 
@@ -31,8 +31,8 @@ Use the lemma `Matrix.transpose_mul`.
 
 ### Cryptographic Context
 
-In UOV, the public map is often written as P(x) = x^T * P * x
-where P is a matrix of public-key coefficients. Transpose identities appear when
+In UOV, each public polynomial is often written as $p_i(x) = x^\\top P_i x$,
+where $P_i$ is a matrix of public-key coefficients. Transpose identities appear when
 manipulating such quadratic forms.
 "
 
