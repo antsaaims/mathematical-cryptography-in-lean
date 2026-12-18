@@ -11,6 +11,7 @@ import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Algebra.Polynomial.Basic
 import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Data.Nat.ChineseRemainder
+import Mathlib.LinearAlgebra.QuadraticForm.Basic
 
 /-! Central documentation for every definition unlocked in this game. -/
 
@@ -26,8 +27,8 @@ DefinitionDoc ZMod as "ZMod n"
 represented as functions `m → n → α`. -/
 DefinitionDoc Matrix as "Matrix"
 
-/-- `A.det` is the determinant of a square matrix `A`: a single scalar that
-is zero exactly when `A` is singular (non-invertible). -/
+/-- `A.det` is the determinant of a square matrix `A`: a single scalar which,
+over a field, is zero exactly when `A` is singular (non-invertible). -/
 DefinitionDoc Matrix.det as "A.det"
 
 /-- `Aᵀ` (or `Matrix.transpose A`) flips a matrix across its diagonal:
@@ -65,7 +66,8 @@ ring, producing a new (commutative) ring in which `f` has a root. -/
 DefinitionDoc AdjoinRoot as "AdjoinRoot f"
 
 /-- `orderOf g` is the smallest positive `n` with `g ^ n = 1` — how many
-times you must repeat `g` before returning to the identity. -/
+times you must repeat `g` before returning to the identity. If there is no
+such `n`, Lean sets `orderOf g = 0`, so `g ^ orderOf g = 1` still holds. -/
 DefinitionDoc orderOf as "orderOf g"
 
 /-- `Polynomial R` (written `R[X]`) is the ring of polynomials with
@@ -73,11 +75,21 @@ coefficients in `R`, with a distinguished indeterminate `X`. -/
 DefinitionDoc Polynomial as "R[X]"
 
 /-- `Lagrange.interpolate s v` is the linear map sending a value-function
-`r : ι → F` to the unique lowest-degree polynomial passing through every
-point `(v i, r i)` for `i ∈ s`. -/
+`r : ι → F` to the polynomial of degree less than the number of points that
+passes through every point `(v i, r i)` for `i ∈ s`. When the nodes `v i`
+are distinct, it is the unique such polynomial. -/
 DefinitionDoc Lagrange.interpolate as "Lagrange.interpolate s v"
 
 /-- `Nat.chineseRemainder` bundles a solution to a simultaneous-congruence
 problem together with the proofs that it actually satisfies both
 congruences — the Chinese Remainder Theorem, computably. -/
 DefinitionDoc Nat.chineseRemainder as "Nat.chineseRemainder"
+
+/-- `QuadraticMap R M N` is the type of quadratic maps from `M` to `N`, such as
+`x ↦ B x x` for a bilinear map `B`. Scaling the input by `a` scales the
+output by `a²`. -/
+DefinitionDoc QuadraticMap as "QuadraticMap R M N"
+
+/-- `IsUnit a` says that `a` has a two-sided inverse: for a matrix, that it is
+invertible; in a field, that it is nonzero. -/
+DefinitionDoc IsUnit as "IsUnit a"

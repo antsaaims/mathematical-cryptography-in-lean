@@ -18,7 +18,7 @@ Or run your own copy in a Codespace:
 4. Start proving. The course is organized into five modules, each ending in a short cumulative "Exam" world:
    - **Module 1:** Tutorial → Classical Ciphers → Perfect Secrecy → Foundations Exam
    - **Module 2:** Modular Arithmetic → Groups and Orders → Number Theory Exam
-   - **Modules 3–5** (independent — play in any order): Public-Key Cryptography → Public-Key Exam · Secret Sharing → Secret Sharing Exam · Matrix Algebra → {UOV, MinRank}
+   - **Modules 3–5** (in any order, except that UOV World also needs the Secret Sharing Exam): Public-Key Cryptography → Public-Key Exam · Secret Sharing → Secret Sharing Exam · Matrix Algebra → {UOV, MinRank}
    - Everything converges at the **Final Exam**, once Public-Key Exam, UOV, and MinRank are all complete.
 
    See [Game.lean](Game.lean) for the exact world list and dependency graph, and [docs/pedagogy.md](docs/pedagogy.md) for how each world's tools get reused and re-tested by later ones.

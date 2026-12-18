@@ -5,10 +5,13 @@ Run after `lake build`:  python3 scripts/check_playable.py
 
 For each level this
 1. submits the sample proof to the game server's `Runner` with difficulty 2 (the default), so
-   tactics and theorems which are not unlocked yet are errors, as they are for a player;
+   tactics and theorems which are not unlocked yet are errors, as they are for a player. Like
+   the server, it also fails on warnings in the proof (e.g. `sorry`): a level with a warning is
+   not marked as completed;
 2. checks that the visible "Type: ..." / "Try: ..." hints spell out the whole proof, so that
    a player following them is never left without the next step. Levels with hidden hints
-   (the exams) leave steps out on purpose and are skipped here;
+   (the exams, and Public-Key Cryptography Level 4) leave steps out on purpose and are
+   skipped here;
 3. checks that every world kept its title and introduction. A level which imports a single
    level of another world, instead of the whole world, erases them.
 """
@@ -47,7 +50,7 @@ def check(path):
 
     if not any("(hidden := true)" in hint for hint in hints):
         typed = [m.group(1).strip() for hint in hints
-                 if (m := re.search(r'(?:Type|Try): (.*)"\s*$', hint))]
+                 if (m := re.search(r'(?:Type|Try): `?(.*?)`?"\s*$', hint))]
         steps = [line.strip() for line in proof]
         if typed != steps:
             missing = [step for step in steps if step not in typed]
@@ -55,7 +58,9 @@ def check(path):
 
     game = json.loads(GAME.read_text(encoding="utf-8"))["name"]
     runner = f'Runner "{game}" "{world}" {level} (difficulty := 2) (inventory := []) := by\n'
-    content = f"import GameServer\n{source}\n\n{runner}" + "\n".join(proof) + "\n"
+    head = f"import GameServer\n{source}\n\n"
+    runner_line = head.count("\n") + 1
+    content = head + runner + "\n".join(proof) + "\n"
     with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False, encoding="utf-8") as f:
         f.write(content)
     try:
@@ -65,8 +70,12 @@ def check(path):
         os.unlink(f.name)
     output = run.stdout + run.stderr
     errors = re.findall(r"error(?:\([^)]*\))?: (.*)", output)
-    if run.returncode != 0 or errors:
-        problems += errors or [output.strip()[-500:] or f"exit code {run.returncode}"]
+    # warnings in the level file itself, above the `Runner`, don't concern the player
+    warnings = [m.group(2) for m in re.finditer(r":(\d+):\d+: warning(?:\([^)]*\))?: (.*)", output)
+                if int(m.group(1)) >= runner_line]
+    if run.returncode != 0 or errors or warnings:
+        problems += errors + [f"warning: {w}" for w in warnings] or [
+            output.strip()[-500:] or f"exit code {run.returncode}"]
     return world, level, path.relative_to(ROOT), problems
 
 
@@ -74,6 +83,11 @@ def worlds_without_text():
     worlds = json.loads(GAME.read_text(encoding="utf-8"))["worlds"]["nodes"]
     return sorted(name for name, world in worlds.items()
                   if not world.get("title") or not world.get("introduction"))
+
+
+def level_count():
+    worlds = json.loads(GAME.read_text(encoding="utf-8"))["worlds"]["nodes"]
+    return sum(len(world["levels"]) for world in worlds.values())
 
 
 def main():
@@ -84,6 +98,9 @@ def main():
     paths = sorted((ROOT / "Game" / "Levels").glob("*/L*.lean"))
     with ThreadPoolExecutor(max_workers=int(os.environ.get("JOBS", "3"))) as pool:
         results = list(pool.map(check, paths))
+    if len(results) != level_count():
+        print(f"FAIL the game has {level_count()} levels, but {len(results)} level files were checked")
+        incomplete.append("level count")
     failed = [result for result in results if result[3]]
     for world, level, path, problems in failed:
         print(f"FAIL {world} {level} ({path})")

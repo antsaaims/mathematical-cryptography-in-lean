@@ -53,7 +53,7 @@ Every World and Level MUST adhere to Dubinsky's APOS Theory framework to teach M
 TECHNICAL & SYNTAX CONSTRAINTS:
 
 1. MATHLIB 4 COMPLIANCE:
-   - Use standard Mathlib 4 imports (`Mathlib.Data.Matrix.Basic`, `Mathlib.LinearAlgebra.Matrix.Determinant`, `Mathlib.Data.MVPolynomial.Basic`, `Mathlib.LinearAlgebra.Basic`).
+   - Use standard Mathlib 4 imports (e.g. `Mathlib.Data.Matrix.Basic`, `Mathlib.LinearAlgebra.Matrix.Determinant.Basic`, `Mathlib.RingTheory.MvPolynomial.Basic`). Check that each import exists in the Mathlib version the game uses (see `lean-toolchain`).
    - Field declarations: Use `[Field F]` generically to avoid typeclass synthesis issues.
    - Matrix representations: Use `Matrix (Fin m) (Fin n) F`.
    - Submatrix and Minor operations: Use `Matrix.submatrix` and `Matrix.det`.
@@ -73,11 +73,23 @@ TECHNICAL & SYNTAX CONSTRAINTS:
    "[Comprehensive markdown explanation of the informal math, definitions, and LaTeX equations. Must be completely self-contained so the student never needs to read external papers.]"
 
    Statement [TheoremName] [...] : [...] := by
-     Hint "[Pedagogical guidance matching current proof state]"
+     Hint "[Pedagogical guidance matching current proof state] Type: `[tactic]`"
      [Tactics]
 
    Conclusion
    "[Encouraging wrap-up explaining the cryptographic significance of the proved statement.]"
+
+   NewTactic [tactics first used in this level]
+   NewTheorem [theorems first used in this level]
+   NewDefinition [definitions first used in this level]
+
+   Under the game server's default rules a player can only use tactics and theorems that are
+   unlocked. Every tool a level's proof, hints or text uses must be unlocked with `NewTactic` /
+   `NewTheorem` in that level or in a level of an earlier world, and documented with a
+   `TacticDoc` / `TheoremDoc` in `Game/Doc/`. Introduce each tool in one level only.
+   A level that imports a level of another world must import that whole world
+   (`import Game.Levels.World`), or the other world loses its title and introduction.
+   `python3 scripts/check_playable.py` checks all of this after `lake build`.
 
 3. LEVEL LENGTH & COGNITIVE LOAD:
    - NEVER create a level with a proof longer than 15 lines.
@@ -121,24 +133,21 @@ AGENT EXECUTION & SELF-CORRECTION LOOP:
 
 ---
 
-STEP 7: DEPLOYMENT & SET-AND-FORGET BEST PRACTICES
+STEP 7: DEPLOYMENT
 
 After all levels compile cleanly and pass the Peer Review Audit:
 
-1. Dev Container Verification:
-   - Ensure `.devcontainer/devcontainer.json` uses `image` (not custom `build.dockerfile`) to avoid permission errors on GitHub Codespaces.
-   - Ensure `setup.sh` does NOT call `lake update -R` (which resets Mathlib cache and breaks builds).
-   - Verify the Codespace can be created and rebuilt without entering recovery mode.
+1. Dev Container: the setup in `.devcontainer/` follows the lean4game GameSkeleton, except that
+   the game server is installed in the home folder rather than in `/workspaces`, which GitHub
+   Codespaces mounts over. The "Codespace test" workflow checks it.
 
 2. GitHub Issues Link:
    - Add a link to the repository's GitHub Issues page in `Game.lean`'s `Info` section so players can submit feedback directly if they find a bug.
 
-3. Tag a Release:
-   - Tag the release in Git (e.g., `v1.0.0`) so the game points to a stable version.
-   - Point deployment to the release tag rather than the `main` branch.
-   - Command: `git tag v1.0.0 && git push origin v1.0.0`
+3. Publishing: push to `main`, wait for the "Build the game" workflow to pass, then import the
+   game at https://adam.math.hhu.de/import (see "Publishing an Update" in the README).
 
 4. Exhaustive AI Playtesting:
-   - Before tagging v1.0, ensure the agentic AI has verified that all tactics work smoothly in every level.
+   - Before publishing, ensure the agentic AI has verified that all tactics work smoothly in every level.
    - Run `lake build` one final time to confirm zero errors.
    - Confirm that no level has a proof longer than 15 lines.
