@@ -89,8 +89,9 @@ TECHNICAL & SYNTAX CONSTRAINTS:
    `TacticDoc` / `TheoremDoc` in `Game/Doc/`. Introduce each tool in one level only.
    A level that imports a level of another world must import that whole world
    (`import Game.Levels.World`), or the other world loses its title and introduction.
-   After `lake build`, `python3 scripts/check_playable.py` checks the unlocking and the world
-   titles and introductions; docs and single introduction are for you to check.
+   After `lake build`, `python3 scripts/check_playable.py` checks that every level can be played
+   from its sample proof and that each world keeps its title and introduction. It does not check
+   the wording.
 
 3. LEVEL LENGTH & COGNITIVE LOAD:
    - NEVER create a level with a proof longer than 15 lines.
