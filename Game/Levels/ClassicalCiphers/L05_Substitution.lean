@@ -18,7 +18,8 @@ all — as long as that rule never sends two different letters to the same
 place, so decryption is possible.
 
 'Never sends two different letters to the same place, and hits every
-letter' is exactly what Mathlib calls a **permutation**: `Equiv.Perm (Fin 26)`
+letter' is exactly what Mathlib (Lean's library of already-proved mathematics)
+calls a **permutation**: `Equiv.Perm (Fin 26)`
 is the type of bijections from the alphabet to itself, bundled together
 with their own inverse. A permutation doesn't need the ring structure
 (addition, multiplication) that `ZMod 26` carries — just 26 distinguishable
@@ -28,14 +29,15 @@ task actually needs.
 
 ### Your Task
 
-Given any substitution rule `σ : Equiv.Perm (Fin 26)` (not just a shift!)
-and its inverse `σ.symm`, prove that decrypting an encrypted message
-recovers the original: `σ.symm (σ m) = m`.
+Given any substitution rule `sigma : Equiv.Perm (Fin 26)` (not just a shift!)
+and its inverse `sigma.symm`, prove that decrypting an encrypted message
+recovers the original: `sigma.symm (sigma m) = m`.
 
 ### Strategy
 
-This is exactly what it means for `σ.symm` to be a two-sided inverse of `σ`
-— Mathlib has a lemma for precisely this.
+This is exactly what it means for `sigma.symm` to be a two-sided inverse of
+`sigma` — Mathlib has a lemma for precisely this. It is newly unlocked in the
+Theorems tab of your inventory, on the right.
 "
 
 Statement (sigma : Equiv.Perm (Fin 26)) (m : Fin 26) :

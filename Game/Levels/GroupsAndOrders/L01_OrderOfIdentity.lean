@@ -13,7 +13,8 @@ Introduction
 
 The **order** of an element `g` in a group `G`, written `orderOf g`, is the
 smallest positive `n` with `g ^ n = 1` — how many times you must repeat `g`
-before you cycle back to the identity. `Diffie–Hellman` and `RSA` both live
+before you cycle back to the identity. (If there is no such `n`, Lean sets
+`orderOf g = 0`.) `Diffie–Hellman` and `RSA` both live
 or die by the order of the elements they use.
 
 ### Your Task

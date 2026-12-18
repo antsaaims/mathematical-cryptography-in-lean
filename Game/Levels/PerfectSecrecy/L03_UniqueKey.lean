@@ -16,14 +16,13 @@ plaintext bit `m` and a single ciphertext bit `c` that an eavesdropper
 observes. *Some* key turns `m` into `c` — but could two *different* keys
 both have done it?
 
-If they could, an eavesdropper who only sees `c` would have no way to rule
-out any candidate message: for every possible `m`, there's a key that
-explains the observed `c`, and (as you're about to show) it's never
-ambiguous which key that was. Combine that with a key chosen *uniformly at
-random* (an assumption about how the key was picked, not something this
-level proves) and you get exactly Shannon's notion of *perfect secrecy*:
-the ciphertext alone carries no information at all about which key — and
-hence which message — produced it.
+They could not, as you are about to prove. And some key always works: the
+key `k = m + c` turns `m` into `m + m + c = c`. So for *every* possible
+message `m`, exactly one key explains the observed `c`. If the key was chosen
+*uniformly at random* (an assumption about how the key was picked, not
+something this level proves), every message is therefore equally consistent
+with `c`: the ciphertext carries no information about the message. This is
+Shannon's *perfect secrecy*.
 
 ### Your Task
 
@@ -44,11 +43,10 @@ Statement (m c k1 k2 : ZMod 2) (h1 : m + k1 = c) (h2 : m + k2 = c) : k1 = k2 := 
 Conclusion
 "
 Given the ciphertext and the plaintext, the key is completely determined —
-there is exactly one key that could have produced what you saw. Combined
-with Level 2 (every key is reachable, since encryption is its own inverse),
-this means every (message, ciphertext) pair corresponds to *exactly* one
-key — the exact combinatorial statement of perfect secrecy, one bit at a
-time. It holds bit-by-bit across an entire n-bit message the same way
+at most one key could have produced what you saw. Together with the key
+`m + c`, which always works, every (message, ciphertext) pair corresponds to
+*exactly* one key — the combinatorial statement behind perfect secrecy, one
+bit at a time. It holds bit-by-bit across an entire n-bit message the same way
 Level 2's roundtrip did.
 
 **APOS stage:** Object — 'the key' is now something you reason about as a

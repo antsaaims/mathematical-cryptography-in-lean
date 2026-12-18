@@ -30,8 +30,9 @@ key, recovers the original message.
 ### Strategy
 
 Reduce to a single position with `funext`, unfold the definition, then
-package Level 1's fact as a named intermediate step with `have` before
-using it to finish.
+package Level 1's fact, `xor_self_zero`, as a named intermediate step with
+`have` before using it to finish. (`ring` alone can't finish this one: it
+knows only rules that hold in every ring, not that `1 + 1 = 0` in `ZMod 2`.)
 "
 
 def otpEncrypt {n : ℕ} (k m : Fin n → ZMod 2) : Fin n → ZMod 2 :=

@@ -21,6 +21,10 @@ You are given a hypothesis `h : x = y` and your goal is to prove `x = y`.
 
 Simply use `exact h` to close the goal.
 
+The goal shows `{U : Type}` and `x y : U`: `U` can be any type at all, and `x`
+and `y` are two of its elements. Curly braces mean that Lean works `U` out by
+itself.
+
 ### Mathematical Context
 
 In cryptographic proofs, we often reduce a complex verification to a single known
@@ -37,8 +41,8 @@ Conclusion
 The `exact` tactic is the simplest closing tactic. It will be your go-to move when
 the goal is already present among your hypotheses.
 
-In the UOV signature scheme, the final verification step often reduces to an identity
-that is directly available, and `exact` closes the proof.
+In UOV, a post-quantum signature scheme you will meet in UOV World, the last step
+of checking a signature is exactly such a fact, and `exact` closes the proof.
 
 **APOS stage:** Action — a single, explicit, mechanical step.
 "

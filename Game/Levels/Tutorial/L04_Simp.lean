@@ -46,8 +46,8 @@ Conclusion
 not find deep structural arguments. Use it for cleanup, then switch to targeted tactics
 for the hard parts.
 
-In the UOV world, you will use `simp` to simplify polynomial evaluations after
-substituting oil and vinegar variables.
+You will use `simp` again in MinRank World, to finish a determinant
+computation.
 
 **APOS stage:** Process — you no longer perform each simplification step by hand;
 you invoke one automated routine that repeats the pattern for you.

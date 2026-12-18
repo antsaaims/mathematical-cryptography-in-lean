@@ -20,4 +20,18 @@ We will cover the most fundamental tactics you need for every proof:
 
 These five tactics form the backbone of every Lean proof you will write in the
 cryptography worlds ahead.
+
+### How to Read a Level
+
+The middle of the screen shows what you have and what you must prove:
+- **Objects** such as `x y : ℕ` say that `x` and `y` are natural numbers.
+- **Assumptions** such as `h : x = 2` are facts you may use, each with a name
+  (here `h`) that you type to use it.
+- The **goal** is the statement to prove. A tactic changes the goal, and the
+  level is done when no goal is left.
+
+Each hint ends with the exact command to type after \"Type:\". Each level's
+closing text also names an **APOS stage** (Action, Process, Object, Schema):
+the stage of learning, from single steps to whole structures, that the level
+practises. Classical Ciphers World explains this framework.
 "

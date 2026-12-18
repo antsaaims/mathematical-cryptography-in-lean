@@ -24,12 +24,15 @@ So does `(a - b) * (a + b) = a^2 - b^2`.
 ### Your Task
 
 Prove that for any elements `a b` of a commutative ring, `(a + b)^2 = a^2 + 2*a*b + b^2`.
+The goal says `[CommSemiring R]`: `R` is any number system with a commutative
+addition and multiplication, such as `ℕ` or the integers mod `n`.
 
 ### Why This Matters for Cryptography
 
-Multivariate cryptographic schemes like **UOV** and **HFE** are built on polynomial
-equations over finite fields. The correctness of these schemes boils down to polynomial
-identities, and `ring` can verify many of them automatically.
+Multivariate cryptographic schemes such as **UOV** and **HFE**, which you will meet
+in UOV and MinRank World, are built on systems of quadratic equations over finite
+fields. Identities like this one are how their polynomials are expanded, and `ring`
+verifies them automatically.
 "
 
 Statement {R : Type} [CommSemiring R] (a b : R) :
@@ -40,11 +43,10 @@ Statement {R : Type} [CommSemiring R] (a b : R) :
 Conclusion
 "
 The `ring` tactic is one of the most useful tools in cryptographic proofs. It handles
-all polynomial algebra over commutative rings, which covers most of the grunt work
-in verifying multivariate signature schemes.
+the polynomial algebra of commutative rings for you.
 
-In the UOV world, the final verification identity is a polynomial identity over a
-finite field, and `ring` can close it.
+In the next worlds, `ring` does the algebra in the proofs about the Caesar cipher,
+the one-time pad and RSA.
 
 **APOS stage:** Process — `ring` interiorizes the entire family of polynomial
 manipulations into one automated routine, rather than a sequence of individual

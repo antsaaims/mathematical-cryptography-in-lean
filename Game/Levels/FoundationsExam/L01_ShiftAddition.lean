@@ -27,7 +27,7 @@ Statement (k1 k2 m : ZMod 26) :
     caesarEncrypt k2 (caesarEncrypt k1 m) = caesarEncrypt (k1 + k2) m := by
   Hint (hidden := true) "Unfold `caesarEncrypt` on both sides to reach ordinary `ZMod 26` arithmetic."
   unfold caesarEncrypt
-  Hint (hidden := true) "You've closed goals of exactly this shape before, without naming individual steps."
+  Hint (hidden := true) "You've closed goals of exactly this shape before, without naming individual steps: look back at Classical Ciphers World, Level 3."
   ring
 
 Conclusion

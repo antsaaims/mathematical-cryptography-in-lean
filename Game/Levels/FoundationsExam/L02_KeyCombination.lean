@@ -23,13 +23,13 @@ OTP-encrypting once with the position-by-position combined key
 
 ### Strategy
 
-No hidden hints this time spell out every step — but the overall shape of
-this proof should feel familiar from the rest of this world.
+Hints are hidden, as in Level 1. The overall shape of this proof should feel
+familiar from Perfect Secrecy World.
 "
 
 Statement {n : ℕ} (k1 k2 m : Fin n → ZMod 2) :
     otpEncrypt k2 (otpEncrypt k1 m) = otpEncrypt (fun i => k1 i + k2 i) m := by
-  Hint (hidden := true) "Two functions on `Fin n` are equal exactly when they agree everywhere."
+  Hint (hidden := true) "Two functions on `Fin n` are equal exactly when they agree everywhere: look back at how Classical Ciphers World, Level 6 started."
   funext i
   Hint (hidden := true) "Unfold every occurrence of `otpEncrypt` to reach plain `ZMod 2` arithmetic."
   unfold otpEncrypt

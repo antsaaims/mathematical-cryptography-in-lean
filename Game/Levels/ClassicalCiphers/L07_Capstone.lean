@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 World "ClassicalCiphers"
 Level 7
 
-Title "Capstone: The Caesar Cipher Is a Bijection"
+Title "Capstone: Caesar Decryption Undoes Encryption"
 
 Introduction
 "
@@ -21,9 +21,9 @@ guarantee. Define the encryption and decryption functions explicitly:
 The **Schema** stage means combining the *object* (a shift `k`), the
 *process* (the general roundtrip law), and the *actions* (concrete
 encrypt/decrypt) into one coherent system: a cipher is only usable if
-decryption always undoes encryption, for every message and every key. That
-is exactly what makes `caesarDecrypt k` and `caesarEncrypt k` inverse
-functions of each other — i.e. the cipher is a **bijection** on `ZMod 26`.
+decryption always undoes encryption, for every message and every key. On a
+finite alphabet such as `ZMod 26`, this already makes `caesarEncrypt k` a
+**bijection**: no two letters encrypt to the same letter.
 
 ### Your Task
 
@@ -66,12 +66,12 @@ some operation and its exact undo.
 None of the three resist a determined attacker: Caesar has only 26 keys to
 try, general substitution preserves letter frequencies, and a repeating
 Vigenère key reintroduces a periodic pattern. Invertibility alone was never
-the missing ingredient — modern cryptography needs a keyspace no computer
-can exhaustively search *and* an operation that doesn't leak structure the
-way addition does.
+the missing ingredient — modern cryptography needs keys that cannot be
+searched *and* that leave no repeated pattern.
 
-Next: **Perfect Secrecy World**, where a different kind of shift — XOR,
-used only once — closes exactly the gap this Conclusion just named.
+Next: **Perfect Secrecy World**, where the operation is addition again, now
+mod 2 (XOR), but with a random key as long as the message and used only
+once — which closes exactly the gap this Conclusion just named.
 
 **APOS stage:** Schema — Action, Process, and Object stages from this
 world, synthesized across three increasingly general ciphers.

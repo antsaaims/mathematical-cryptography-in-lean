@@ -13,9 +13,9 @@ Introduction
 ## The Same Fact, Cutting Both Ways
 
 Level 1's fact — a key cancels with itself — is exactly what makes the
-one-time pad unconditionally secure (Levels 2–3, given a uniformly random
-key, per Level 3's hedge). It is *also* exactly what destroys that
-security the moment a key is reused.
+one-time pad work (Levels 2–3), and, with a uniformly random key, perfectly
+secret. It is *also* exactly what destroys that security the moment a key
+is reused.
 
 Suppose the same key `k` encrypts two different messages, `m1` and `m2`.
 An eavesdropper who intercepts both ciphertexts can add them together:
@@ -50,20 +50,20 @@ Conclusion
 "
 Congratulations — you've completed the Perfect Secrecy World!
 
-You proved that the one-time pad is unconditionally secure when a key is
-chosen uniformly at random and used *once* (Levels 1–3), and you just
+You proved the algebra behind the one-time pad's security: at most one key
+links a message to a ciphertext (Level 3). With the key `m + c`, which always
+works, and a key chosen uniformly at random and used *once*, this gives
+Shannon's theorem; the probability step is not formalized here. And you just
 proved exactly why the name has
 'one-time' in it: reuse the key for a second message, and the key cancels
 out of the sum of the two ciphertexts, leaking the XOR of the two
 plaintexts to anyone listening — no computational assumption, no
 brute-force search, just algebra. Real-world key-reuse breaks (from the
-Venona intercepts to reused WEP keystreams) all follow exactly this
-identity.
+Venona intercepts to reused WEP keystreams) all follow the same
+cancellation.
 
-Notice that everything in this world — the security *and* the attack —
-reduced to statements Lean could check completely over a 2-element ring.
-That's the double edge of a tiny keyspace: perfectly easy to reason about,
-which is also exactly why a key must never be reused or guessed.
+That is the double edge of such simple algebra: the same cancellation that
+makes decryption work makes key reuse fatal.
 
 Next: a short **Foundations Exam** checkpoint reusing Classical Ciphers
 World and this world together, then **Modular Arithmetic World**, where
@@ -72,5 +72,5 @@ hand' stops being an option — which is precisely why cryptography needs
 the algebra, not just the count.
 
 **APOS stage:** Schema — the same Level 1 fact, synthesized into both the
-security argument (Level 2–3) and its exact failure mode (this level).
+algebra behind security (Levels 2–3) and its exact failure mode (this level).
 "

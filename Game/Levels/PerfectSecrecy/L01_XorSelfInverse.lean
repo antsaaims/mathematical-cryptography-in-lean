@@ -28,6 +28,11 @@ Prove that every bit `a` satisfies `a + a = 0`.
 `ZMod 2` has only two elements — Lean can just check both.
 "
 
+/-- Every bit is its own additive inverse: `a + a = 0` in `ZMod 2`.
+
+Usage: `xor_self_zero b` is this fact for the bit `b`. -/
+TheoremDoc xor_self_zero as "xor_self_zero" in "Algebra"
+
 /-- Every bit is its own additive inverse: `a + a = 0` in `ZMod 2`. -/
 Statement xor_self_zero : ∀ a : ZMod 2, a + a = 0 := by
   Hint "Only two possible values for `a` — let Lean check them all. Type: decide"
@@ -38,6 +43,10 @@ Conclusion
 `a + a = 0` for every bit `a`. This one small fact is the entire engine of
 the **one-time pad**: whatever a key does to a message, applying the *same*
 key again undoes it completely — because the key cancels with itself.
+
+Lean saves what you just proved under the name `xor_self_zero`, and it is now
+in your inventory: `xor_self_zero b` is the fact `b + b = 0` for the bit `b`.
+The next levels use it.
 
 **APOS stage:** Action — a single, mechanical, fully-decidable check.
 "

@@ -44,20 +44,20 @@ schemes are built from: every element's order divides the group's size
 (Level 3, which is *why* prime-order groups block certain attacks), the
 Chinese Remainder Theorem (Level 4 — real RSA implementations use it to do
 their exponentiation modulo the much-smaller `p` and `q` separately, a
-major speedup this course doesn't formalize but that follows from exactly
-the existence fact you extracted from Mathlib's bundled witness), and —
-just now — that a published generator's order equals the group's
-published size, the starting assumption Diffie–Hellman and ElGamal both
-build on.
+major speedup this course doesn't formalize, which rests on the existence
+you extracted together with uniqueness modulo `p * q`), and — just now —
+that raising a generator to the group's size gives `1`, starting from the
+assumption Diffie–Hellman and ElGamal both build on: a generator whose order
+equals the group's size.
 
 Next: a short **Number Theory Exam** checkpoint spanning this world and
 Modular Arithmetic World, after which the course splits into three
-independent tracks you can take in any order: **Public-Key Cryptography
+tracks you can take in any order: **Public-Key Cryptography
 World** (which reuses Modular Arithmetic World's Euler's Theorem and this
 world's group vocabulary to prove RSA and ElGamal correct), **Secret
-Sharing World**, and **Matrix Algebra World** (leading to UOV and MinRank).
+Sharing World**, and **Matrix Algebra World** (leading to UOV and MinRank;
+UOV World also needs the Secret Sharing Exam).
 
-**APOS stage:** Schema — combining the group-size relationship (Level 3)
-and order's defining property (Level 2) into the exact setup Diffie–Hellman
-publishes.
+**APOS stage:** Schema — combining the generator hypothesis with order's
+defining property (Level 2) in the setup Diffie–Hellman publishes.
 "

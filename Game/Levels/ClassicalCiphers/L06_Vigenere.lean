@@ -26,8 +26,9 @@ position-by-position exactly like Caesar:
 ### Your Task
 
 Prove that decrypting an encrypted message recovers it, at *every* position
-`i` simultaneously — i.e. the two functions `vigenereDecrypt key ∘ vigenereEncrypt key`
-and `m` are equal.
+`i` simultaneously — i.e. the two functions `vigenereDecrypt key (vigenereEncrypt key m)`
+and `m` are equal. (A message `m : Fin n → ZMod 26` is a function: it gives the
+letter at each position.)
 
 ### Strategy
 
@@ -73,7 +74,7 @@ than the message reintroduces a periodic pattern an attacker can find
 it takes to close that gap for good.
 
 **APOS stage:** Object — a keyed family of Caesar shifts, packaged as a
-single indexed function rather than 26 separate cases.
+single indexed function rather than `n` separate cases.
 "
 
 NewTactic funext unfold

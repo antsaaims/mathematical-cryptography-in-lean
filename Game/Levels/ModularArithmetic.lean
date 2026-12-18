@@ -21,7 +21,7 @@ exponentiation inside `ZMod n`, the ring of integers modulo `n`.
 ### This World
 
 You will:
-1. Compute concrete modular inverses and powers by hand (Action).
+1. Check concrete modular inverses and powers by computation (Action).
 2. Prove the general exponent law `g^(a*b) = (g^a)^b` and the
    exponentiation-respects-multiplication law behind RSA's malleability
    (Process).

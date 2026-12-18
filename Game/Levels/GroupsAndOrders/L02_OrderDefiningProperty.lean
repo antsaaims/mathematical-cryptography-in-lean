@@ -13,8 +13,9 @@ Introduction
 
 If `orderOf g` really is 'the number of steps to return to the identity,'
 then raising `g` to exactly that power should land you back at `1`. This is
-true by definition when `orderOf g` is finite — and Mathlib's `orderOf`
-is set up so this always holds, even when it isn't obviously finite.
+true by definition when some positive power of `g` is `1`. When none is,
+Lean sets `orderOf g = 0`, and `g ^ 0 = 1` holds anyway — so the property
+holds for every element.
 
 ### Your Task
 
@@ -31,8 +32,8 @@ Statement {G : Type} [Group G] (g : G) : g ^ orderOf g = 1 := by
 
 Conclusion
 "
-`g ^ orderOf g = 1`, always. Later, when Diffie–Hellman and RSA pick a
-generator `g` of a group with a *known* order, this is exactly the fact
+`g ^ orderOf g = 1`, always. Later, when Diffie–Hellman picks a generator
+`g` of a group with a *known* order, this is exactly the fact
 that guarantees exponent arithmetic can be done modulo that order — you
 never actually need `g` raised to a power larger than `orderOf g`.
 

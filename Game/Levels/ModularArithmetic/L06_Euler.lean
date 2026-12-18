@@ -25,6 +25,10 @@ share no common factor with it.
 
 When `n = p` is prime, `φ(p) = p - 1` and Euler's theorem *is* Fermat's.
 
+Here `a ≡ b [MOD n]` means that `a` and `b` leave the same remainder when
+divided by `n` — the same idea as `a = b` in `ZMod n`, but stated for ordinary
+natural numbers.
+
 ### Your Task
 
 Prove Euler's Theorem: if `x` and `n` are coprime, then
@@ -41,8 +45,8 @@ Statement (x n : ℕ) (h : Nat.Coprime x n) : x ^ n.totient ≡ 1 [MOD n] := by
 
 Conclusion
 "
-This is the single theorem that makes RSA correct. In two worlds, you'll
-choose `n = p * q` for distinct primes `p`, `q`, pick encryption/decryption
+This is the single theorem that makes RSA correct. In Public-Key
+Cryptography World, you'll choose `n = p * q` for distinct primes `p`, `q`, pick encryption/decryption
 exponents `e`, `d` with `e * d ≡ 1 (mod φ(n))`, and use exactly this fact to
 show that decrypting an encrypted message returns it unchanged.
 

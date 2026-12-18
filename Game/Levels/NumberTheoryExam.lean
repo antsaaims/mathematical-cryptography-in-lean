@@ -9,8 +9,8 @@ Introduction "
 
 A short cumulative check spanning **Modular Arithmetic World** and
 **Groups and Orders World**, before the course branches into three
-independent tracks: Public-Key Cryptography, Secret Sharing, and Matrix
-Algebra (leading to UOV and MinRank). Hints stay hidden until you ask.
+tracks: Public-Key Cryptography, Secret Sharing, and Matrix Algebra (leading
+to UOV and MinRank; UOV World also needs the Secret Sharing Exam). Hints stay hidden until you ask.
 
 ### Prerequisites
 

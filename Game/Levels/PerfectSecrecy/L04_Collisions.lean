@@ -18,10 +18,10 @@ mapping to the same output — as soon as the input space is bigger than the
 output space.
 
 If `f : α → β` and `α` has strictly more elements than `β`, then `f` cannot
-possibly be injective: there just aren't enough distinct outputs to give
-every input its own. This is the **pigeonhole principle** — a *guarantee*
-that a collision exists once you've tried every one of the more-than-`2^n`
-possible inputs to an `n`-bit hash function. The **birthday bound** is a
+possibly be injective (send different inputs to different outputs): there
+just aren't enough distinct outputs to give every input its own. This is the
+**pigeonhole principle** — a *guarantee* that any `2^n + 1` inputs to an
+`n`-bit hash function contain a collision. The **birthday bound** is a
 separate, stronger, and genuinely harder probabilistic fact: collisions
 become *likely* among far fewer than `2^n` *random* inputs — around `2^(n/2)`
 — which this course states as real background but does not formalize; only

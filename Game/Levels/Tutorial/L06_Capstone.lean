@@ -5,16 +5,15 @@ import Mathlib.Tactic.Common
 World "Tutorial"
 Level 6
 
-Title "Capstone: Combining Tactics"
+Title "Capstone: Choosing the Right Tactic"
 
 Introduction
 "
 ## Capstone Level
 
 This capstone puts your Tutorial toolkit — `rw`, `exact`, `apply`, `simp`,
-and `ring` — to work on a cryptographically-motivated identity, though this
-particular proof only needs one of them; the rest keep proving useful
-throughout the rest of this course.
+and `ring` — in front of a cryptographically-motivated identity. Part of the
+skill is choosing: this particular proof needs only one of them.
 
 ### Cryptographic Motivation
 
@@ -22,15 +21,13 @@ In the **Diffie-Hellman key exchange**, two parties agree on a shared secret:
 
     g^(ab) = g^(ba)
 
-This equality holds because exponentiation in a commutative monoid satisfies
-g^(a*b) = g^(b*a) when a, b are natural numbers. Proving this algebraically involves:
-
-1. Rewriting with the commutativity of multiplication.
-2. Simplifying the exponents.
+This equality holds because the two exponents are the same number: `a * b = b * a`
+for natural numbers. So proving it needs only one step: rewrite the exponent.
 
 ### Your Task
 
-Given a commutative monoid `M`, an element `g`, natural numbers `a b`, and a
+Given a commutative monoid `M` (a set with a commutative multiplication and a `1`,
+written `[CommMonoid M]`), an element `g`, natural numbers `a b`, and a
 hypothesis `h : a * b = b * a`, prove that `g^(a*b) = g^(b*a)`.
 
 ### Strategy
@@ -49,14 +46,14 @@ Conclusion
 Congratulations! You have completed the Tutorial World.
 
 You now know the five core tactics (`rw`, `exact`, `apply`, `simp`, `ring`) that
-form the backbone of every Lean proof. You also saw how polynomial identities
-underpin cryptographic protocols like Diffie-Hellman.
+form the backbone of every Lean proof. You also saw the identity that makes the
+Diffie-Hellman key exchange work; Modular Arithmetic World proves it in full.
 
 Next up: **Classical Ciphers World**, where these same tactics start proving facts
 about real (if historical) cryptography, before we build up to matrices, UOV, and
 MinRank.
 
-**APOS stage:** Schema (mini) — combining all five tactics is a first taste of
-synthesis, though the real Schema-level capstones start once each world has its
-own object of study.
+**APOS stage:** Schema (mini) — choosing the right tool from your toolkit is a
+first taste of synthesis, though the real Schema-level capstones start once each
+world has its own object of study.
 "

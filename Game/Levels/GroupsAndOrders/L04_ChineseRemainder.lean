@@ -14,8 +14,8 @@ Introduction
 RSA's modulus `n = p * q` is a product of two distinct primes. The
 **Chinese Remainder Theorem (CRT)** says that working modulo `n` is
 exactly the same as working modulo `p` and modulo `q` *simultaneously* —
-for any target remainders `a` (mod `p`) and `b` (mod `q`), there's a single
-number that hits both at once.
+for any target remainders `a` (mod `p`) and `b` (mod `q`), there's a
+number that hits both at once, and it is unique modulo `p * q`.
 
 Mathlib packages this as `Nat.chineseRemainder`: given a proof that `n` and
 `m` are coprime, and targets `a`, `b`, it hands you a number together with
@@ -29,8 +29,8 @@ Mathlib's CRT witness really does satisfy the first congruence,
 
 ### Strategy
 
-`Nat.chineseRemainder co a b` is a bundled value-with-proof; `.2.1`
-extracts the first congruence proof.
+`Nat.chineseRemainder co a b` is a bundled value-with-proof: `.1` is the
+number, `.2` the pair of proofs, and `.2.1` the first of those proofs.
 "
 
 Statement (n m a b : ℕ) (co : n.Coprime m) :
@@ -45,7 +45,8 @@ comes bundled together with a checkable certificate of *why* it works. This
 is what lets RSA implementations do all their heavy exponentiation
 separately, modulo the (much smaller) `p` and `q`, and combine the results
 at the end via CRT — a major real-world speedup over working modulo `n`
-directly.
+directly. Combining the results correctly also needs the uniqueness half of
+the theorem, which this level does not use.
 
 **APOS stage:** Object — treating 'the simultaneous solution' as a single
 structured object you can extract facts from, not a search procedure.

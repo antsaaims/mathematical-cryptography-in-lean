@@ -10,12 +10,12 @@ Title "Perfect Secrecy World"
 Introduction "
 Welcome to **Perfect Secrecy World**!
 
-## Security You Can Actually Prove
+## The Algebra Behind Provable Security
 
 Classical Ciphers World showed that Caesar, substitution, and Vigenère are
 all invertible — but none of them are *secure*, because invertibility alone
-was never the missing ingredient. This world formalizes what real,
-information-theoretic security looks like, following Bellare–Rogaway §2.2
+was never the missing ingredient. This world formalizes the algebra behind
+real, information-theoretic security, following Bellare–Rogaway §2.2
 and Smart Chapter 5: the **one-time pad**, working over the smallest
 nontrivial ring, `ZMod 2` (bits, with addition as XOR).
 
@@ -26,8 +26,8 @@ You will:
    entire world runs on (Action).
 2. Lift that fact from a single bit to a whole message (Process).
 3. Prove the key producing any given (message, ciphertext) pair is
-   *unique* — the combinatorial heart of Shannon's perfect secrecy theorem
-   (Object).
+   *unique* — the combinatorial heart of Shannon's perfect secrecy theorem,
+   whose probability part this course does not formalize (Object).
 4. Prove a related information-theoretic foundation: why collisions in a
    hash function are unavoidable by counting alone (Object).
 5. Prove the flip side of Level 1's fact: exactly how key reuse destroys

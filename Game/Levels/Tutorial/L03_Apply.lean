@@ -11,11 +11,11 @@ Introduction
 ## The `apply` Tactic
 
 The **`apply`** tactic works *backwards*. If your goal is `Q` and you know a theorem
-`h : P implies Q`, then `apply h` changes the goal from `Q` to `P`.
+`h : P → Q` (read: \"`P` implies `Q`\"), then `apply h` changes the goal from `Q` to `P`.
 
 ### Example
 
-If your goal is `b` and you have `h : a implies b`, then `apply h` changes the goal to `a`.
+If your goal is `b` and you have `h : a → b`, then `apply h` changes the goal to `a`.
 
 This is like working backwards in a proof: To prove Q, it suffices to prove P, because
 P implies Q.
@@ -23,7 +23,8 @@ P implies Q.
 ### Your Task
 
 Given:
-- `h : a implies b` (h states that a implies b)
+- `a b : Prop`: `a` and `b` are statements, which may be true or false
+- `h : a → b` (h states that a implies b)
 - `ha : a` (we know a is true)
 
 Prove `b`.

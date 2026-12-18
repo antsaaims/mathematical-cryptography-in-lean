@@ -23,14 +23,15 @@ and subtraction in this modular world.
 ### This World
 
 You will:
-1. Encrypt and decrypt concrete letters by hand (Action).
+1. Check concrete encryptions and decryptions of single letters (Action).
 2. Prove the general encrypt-decrypt law holds for every message and key (Process).
 3. Treat a 'shift' as an algebraic object you can combine and commute, then
    generalize from a single shift to any permutation of the alphabet
    (Substitution) and to a whole sequence of shifts keyed by position
    (Vigenère) (Object).
-4. Prove the Caesar cipher is a genuine bijection: a capstone Schema tying
-   actions, processes, and objects together (Schema).
+4. Prove that Caesar decryption undoes encryption for every key, which makes
+   the cipher a bijection: a capstone Schema tying actions, processes, and
+   objects together (Schema).
 
 This mirrors Dubinsky's **APOS** framework: by the end of this world you will
 have moved from mechanically shifting individual letters to understanding

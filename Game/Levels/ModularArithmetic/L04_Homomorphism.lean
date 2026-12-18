@@ -29,7 +29,7 @@ Prove this distributive law for arbitrary `m1 m2 : ZMod n` and `e : ℕ`.
 
 ### Strategy
 
-Another one-and-for-all Mathlib fact for commutative monoids: `mul_pow`.
+Another once-and-for-all Mathlib fact for commutative monoids: `mul_pow`.
 "
 
 Statement {n : ℕ} (m1 m2 : ZMod n) (e : ℕ) :
