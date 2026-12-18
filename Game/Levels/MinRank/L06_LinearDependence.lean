@@ -6,18 +6,19 @@ import Mathlib.Tactic.Common
 World "MinRank"
 Level 6
 
-Title "Linear Combinations and Transpose"
+Title "Transpose of a Sum"
 
 Introduction
 "
 ## Manipulating Linear Combinations
 
 In MinRank attacks, we frequently manipulate expressions like
-M = Sum lambda_i M_i and need to relate properties of M to properties of
-M^T (its transpose).
+$M = \\sum_i \\lambda_i M_i$ and need to relate properties of $M$ to properties of
+$M^\\top$ (its transpose).
 
-Key fact: rank(M) = rank(M^T), and
-(Sum lambda_i M_i)^T = Sum lambda_i M_i^T.
+Key facts: $\\operatorname{rank}(M) = \\operatorname{rank}(M^\\top)$, and
+$\\big(\\sum_i \\lambda_i M_i\\big)^\\top = \\sum_i \\lambda_i M_i^\\top$. This level proves the
+first step of the second: the transpose of a sum.
 
 ### Your Task
 
@@ -37,12 +38,13 @@ Statement {F : Type} [Field F] {m n : ℕ}
 
 Conclusion
 "
-The transpose distributes over addition. This means that linear combinations of
-transposes equal transposes of linear combinations — a key tool when manipulating
-matrix expressions in MinRank attacks.
+The transpose distributes over addition — together with the same fact for scalar
+multiples, this is why linear combinations of transposes equal transposes of
+linear combinations, a tool used when manipulating matrix expressions in MinRank
+attacks.
 
 Combined with `Matrix.transpose_mul` (from the Matrix Algebra world), you can now
-manipulate arbitrary matrix expressions involving sums, products, and transposes.
+handle transposes of sums and of products.
 
 **APOS stage:** Object — transpose is treated as a structural operation that
 distributes over linear combinations, not a one-off computation.

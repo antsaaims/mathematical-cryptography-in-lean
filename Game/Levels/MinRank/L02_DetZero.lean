@@ -12,21 +12,21 @@ Introduction
 "
 ## Singular Combinations
 
-In MinRank, we seek lambda_i such that Sum lambda_i M_i has low rank.
+In MinRank, we seek $\\lambda_i$ such that $\\sum_i \\lambda_i M_i$ has low rank.
 The extreme case is rank 0, meaning the combination is the zero matrix.
 
-If lambda = 0, then lambda * A = 0 (zero matrix), and
-det(lambda * A) = det(0) = 0.
+If `c = 0`, then `c • A = 0` (the zero matrix), and
+`(c • A).det = (0 : Matrix _ _ F).det = 0`.
 
 ### Your Task
 
-Prove that if lambda = 0, then det(lambda * A) = 0.
+Prove that if `c = 0`, then `(c • A).det = 0`.
 
 ### Strategy
 
-1. Rewrite the hypothesis h : lambda = 0 into the goal.
-2. Simplify `0 * A` to `0`.
-3. Use `Matrix.det_zero` to show det(0) = 0 — this needs the matrix to be
+1. Rewrite the hypothesis `h : c = 0` into the goal.
+2. Simplify `0 • A` to `0`.
+3. Use `Matrix.det_zero` to show the determinant of `0` is `0` — this needs the matrix to be
    nonempty (a 0x0 matrix has determinant 1, not 0, by convention), which
    is exactly what the `[NeZero n]` requirement below supplies.
 "
@@ -45,9 +45,9 @@ Statement {F : Type} [Field F] {n : ℕ} [NeZero n]
 Conclusion
 "
 When all coefficients are zero, the linear combination is the zero matrix — which
-has determinant zero and rank zero. This is the trivial (degenerate) solution to
-MinRank. The interesting challenge is finding non-trivial lambda_i that produce
-low rank.
+has determinant zero and rank zero. This is the trivial combination, which MinRank
+excludes ("not all zero"). The interesting challenge is finding non-trivial
+$\\lambda_i$ that produce low rank.
 
 **APOS stage:** Action — a short, explicit chain of mechanical steps.
 "

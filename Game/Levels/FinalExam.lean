@@ -6,13 +6,12 @@ World "FinalExam"
 Title "Final Exam"
 
 Introduction "
-## The Whole Course, Interleaved
+## Looking Back
 
-Three levels, cumulative across every module — not exhaustive (that would
-mean dozens of levels), but a genuine cross-section: an algebra tool
-transferred one final time, a fact recalled without re-derivation, and a
-capstone tying MinRank's whole premise to a single equivalence you proved
-several worlds ago. Hints stay hidden until you ask.
+Three levels drawing on the course's algebra — not exhaustive (that would
+mean dozens of levels): an algebra tool transferred one final time, a fact
+recalled without re-derivation, and a capstone connecting MinRank's starting
+point to an equivalence you proved in UOV World. Hints stay hidden until you ask.
 
 ### Prerequisites
 

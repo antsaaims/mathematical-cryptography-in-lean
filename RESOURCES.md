@@ -49,11 +49,13 @@ textbook above includes.
 Both books cover substantially more ground than this game does. Mathlib
 (Lean's mathematics library) does not yet formalize DES/AES/Rijndael
 internals, concrete hash-function constructions (SHA-1, the Merkle–Damgård
-transform), stream-cipher internals (LFSR, RC4, Enigma), elliptic curves,
-primality testing and factoring algorithms, discrete-log algorithms,
+transform), stream-cipher internals (LFSR, RC4, Enigma), most
+primality-testing and factoring algorithms, discrete-log algorithms,
 IND-CPA/CCA security games, zero-knowledge/Sigma-protocols, or secure
 multi-party computation — so this game does not include levels on any of
-them, formal or otherwise. It also does not state any computational
+them, formal or otherwise. (Mathlib does have elliptic curves and their
+group law, and Lucas's primality test; this game leaves them out for
+length.) It also does not state any computational
 hardness assumption (e.g. that factoring or discrete log is hard): every
 level proves *correctness* of a scheme, never its *security*, which is a
 genuinely separate (and, for most of these schemes, unformalized-in-Mathlib)

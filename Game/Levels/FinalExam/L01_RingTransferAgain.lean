@@ -25,8 +25,7 @@ Prove `(a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2` for elements `a`, `b` of
 ### Strategy
 
 This is Tutorial World's very first `ring` identity — copied verbatim,
-just instantiated at a ring you met for the first time near the end of the
-course.
+just instantiated at a ring introduced in UOV World.
 "
 
 Statement (F : Type) [Field F] (f : Polynomial F) (a b : AdjoinRoot f) :

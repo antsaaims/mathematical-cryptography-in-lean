@@ -24,8 +24,8 @@ just *seems to work*, but machine-checked, gap-free correct? This game takes you
 there. Starting from nothing but curiosity, you'll learn to write real proofs in
 **Lean 4**, and use them to build up modern cryptography from the ground up:
 classical ciphers, modular arithmetic and Diffie-Hellman, matrix algebra, the
-post-quantum **UOV** (Unbalanced Oil and Vinegar) signature scheme, **MinRank**,
-and **Support-Minor** models.
+post-quantum **UOV** (Unbalanced Oil and Vinegar) signature scheme, and the
+**MinRank** problem behind attacks on multivariate schemes.
 
 No prior experience with Lean or formal proof is required, and Modules 1–2 need
 nothing beyond algebra you already know. Modules 3–5 build up real linear algebra
@@ -38,49 +38,55 @@ a proof on paper, you can learn to write one a computer will check for you.
 ## Worlds
 
 **Module 1 — Classical Cryptography & Perfect Secrecy**
+
 1. **Tutorial World** — Learn the basics of Lean 4: rewriting, equality, and simple automation.
 2. **Classical Ciphers World** — Caesar, substitution, and Vigenère ciphers as modular arithmetic.
 3. **Perfect Secrecy World** — The one-time pad, and why 'invertible' isn't the same as 'secure.'
 4. **Foundations Exam** — A cumulative checkpoint before moving on.
 
 **Module 2 — Number Theory**
+
 5. **Modular Arithmetic World** — Modular exponentiation, Fermat's Little Theorem, Euler's
    Theorem, and why Diffie-Hellman works.
 6. **Groups and Orders World** — Element order, the Chinese Remainder Theorem, and the
    generator setup public-key protocols publish.
 7. **Number Theory Exam** — A cumulative checkpoint. The course branches into three
-   independent tracks after this.
+   tracks after this.
 
 **Module 3 — Public-Key Cryptography** (independent of Modules 4 and 5)
-8. **Public-Key Cryptography World** — RSA and ElGamal, proved correct.
+
+8. **Public-Key Cryptography World** — RSA decryption proved correct, and the identity
+   behind ElGamal decryption.
 9. **Public-Key Exam** — A cumulative checkpoint.
 
-**Module 4 — Secret Sharing** (independent of Modules 3 and 5)
+**Module 4 — Secret Sharing** (independent of Module 3; UOV World needs it)
+
 10. **Secret Sharing World** — Lagrange interpolation and Shamir's threshold scheme.
 11. **Secret Sharing Exam** — A cumulative checkpoint.
 
 **Module 5 — Linear Algebra & Post-Quantum Cryptography**
+
 12. **Matrix Algebra World** — Matrices, determinants, rank, and submatrices in Mathlib.
 13. **UOV World** — The Unbalanced Oil-and-Vinegar signature scheme, its verification, and
     (using Module 4's tools) why its signing key can be split across several parties.
 14. **MinRank World** — The MinRank problem and its cryptographic significance.
-15. **Final Exam** — A comprehensive, cumulative check spanning every module.
+15. **Final Exam** — A short final check drawing on the course's algebra.
 
 Each world follows the **APOS** pedagogical framework (Action → Process → Object →
 Schema). Every world unlocks only once its prerequisites are complete, and short
 'Exam' worlds check that earlier tools are still at hand before new material builds
-on them. Modules 3, 4, and 5 don't depend on each other — play them in any order —
-and everything converges at the Final Exam.
+on them. Modules 3, 4, and 5 can be played in any order, except that UOV World
+also needs the Secret Sharing Exam, and everything converges at the Final Exam.
 
-    Tutorial -> ClassicalCiphers -> PerfectSecrecy -> FoundationsExam
-             -> ModularArithmetic -> GroupsAndOrders -> NumberTheoryExam, and then:
+**Order of play**
 
-      NumberTheoryExam -> PublicKeyCrypto -> PublicKeyExam
-      NumberTheoryExam -> SecretSharing -> SecretSharingExam
-      NumberTheoryExam -> MatrixAlgebra -> MinRank
-      NumberTheoryExam -> MatrixAlgebra -> UOV (also needs SecretSharingExam)
-
-      PublicKeyExam, MinRank, and UOV all lead to -> FinalExam
+- Modules 1 and 2 in order, from Tutorial World to the Number Theory Exam.
+- Then three tracks, in any order:
+  - Public-Key Cryptography → Public-Key Exam
+  - Secret Sharing → Secret Sharing Exam
+  - Matrix Algebra → MinRank, and Matrix Algebra → UOV (UOV also needs the
+    Secret Sharing Exam)
+- The Final Exam needs the Public-Key Exam, UOV World and MinRank World.
 "
 
 Info "
@@ -124,7 +130,7 @@ checkpoints — so we pin the whole graph explicitly instead of relying on
 inference alone.
 
 This graph deliberately branches: Public-Key Cryptography, Secret Sharing,
-and Matrix Algebra (leading to UOV and MinRank) are three independent
+and Matrix Algebra (leading to UOV and MinRank) are three
 tracks that all unlock together once the Number Theory Exam is done, and
 can be played in any order. UOV additionally requires the Secret Sharing
 Exam specifically (its final capstone needs Secret Sharing World's

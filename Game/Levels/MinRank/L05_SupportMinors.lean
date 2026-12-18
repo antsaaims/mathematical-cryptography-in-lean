@@ -11,16 +11,17 @@ Title "The Zero Matrix Has All Zero Minors"
 
 Introduction
 "
-## Support-Minor Model
+## The Minors Model
 
-The **Support-Minor** model extends MinRank by working with minors directly —
-recall from Level 4 that a minor is the determinant of a (usually smaller)
-square submatrix. The key insight is:
+The **Minors** model of MinRank works with minors directly — recall from
+Level 4 that a minor is the determinant of a (usually smaller) square
+submatrix. The key insight is:
 
-If rank(M) <= r, then all (r+1) x (r+1) minors of M are zero.
+If $\\operatorname{rank}(M) \\le r$, then all $(r+1) \\times (r+1)$ minors of $M$ are zero.
 
-The converse also holds (over a field): if all (r+1) x (r+1) minors vanish,
-then rank(M) <= r.
+The converse also holds (over a field): if all $(r+1) \\times (r+1)$ minors vanish,
+then $\\operatorname{rank}(M) \\le r$. This course states this theorem as
+background; it does not prove it.
 
 ### Your Task
 
@@ -46,14 +47,13 @@ Statement {F : Type} [Field F] {n k : ℕ} [NeZero k]
 Conclusion
 "
 The zero matrix has all zero minors, at every size `k` — the trivial case of
-the Support-Minor principle, but now stated the way the theory actually uses
-it: as a fact about *determinants of submatrices*, not just submatrices.
+the minors principle, stated as a fact about *determinants of submatrices*.
 
 In the non-trivial case, the attacker searches for linear combinations of public-key
 matrices whose minors vanish — revealing the secret key structure.
 
 **APOS stage:** Object — treating 'the minors of M' as a structured object with
-its own vanishing behavior, the basis of the Support-Minor model.
+its own vanishing behavior, the basis of the Minors model.
 "
 
 NewTheorem Matrix.submatrix_zero

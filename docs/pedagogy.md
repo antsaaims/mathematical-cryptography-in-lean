@@ -25,15 +25,15 @@ must run on the stock community server. Instead:
 
 | # | Concept / tool | Taught in | Spaced retrieval | Active-retrieval / hardened use | Exam appearance(s) |
 |---|---|---|---|---|---|
-| 1 | `rw` | Tutorial L01 | ModularArithmetic L07 (DH capstone) | PublicKeyCrypto L05 (unnamed) | FoundationsExam, FinalExam |
-| 2 | `exact` | Tutorial L02 | throughout | every exam (unnamed) | all exams |
+| 1 | `rw` | Tutorial L01 | ModularArithmetic L07 (DH capstone) | PublicKeyCrypto L05 (unnamed) | NumberTheoryExam, PublicKeyExam, FinalExam |
+| 2 | `exact` | Tutorial L02 | throughout | exams after Module 1 (unnamed) | all exams except the Foundations Exam |
 | 3 | `apply` | Tutorial L03 | — | — | — |
 | 4 | `simp` | Tutorial L04 | MinRank L02 | — | — |
-| 5 | `ring` | Tutorial L05 | ClassicalCiphers L07 (Caesar), SecretSharing L02 (`Polynomial (ZMod 5)`), FinalExam L01 (`AdjoinRoot f`) | SecretSharingExam L01 (hidden hint) | SecretSharingExam, FinalExam |
+| 5 | `ring` | Tutorial L05 | ClassicalCiphers L07 (Caesar), SecretSharing L02 (`Polynomial (ZMod 5)`), FinalExam L01 (`AdjoinRoot f`) | SecretSharingExam L01 (hidden hint) | FoundationsExam, SecretSharingExam, FinalExam |
 | 6 | Bijection / invertibility idea | ClassicalCiphers L05 (`Equiv.Perm`) | PerfectSecrecy L01–L03 (XOR, `∃!`-flavored uniqueness), SecretSharing L03 (Lagrange injectivity), UOV L08 (`e.apply_symm_apply`) | FinalExam L03 (contrapositive) | FoundationsExam, FinalExam |
 | 7 | Modular inverse | ModularArithmetic L01 | PublicKeyCrypto (RSA key relation) | PublicKeyExam | NumberTheoryExam, PublicKeyExam |
 | 8 | `pow_mul` + `mul_comm` (DH engine) | ModularArithmetic L03/L07 | PublicKeyCrypto L04 (ElGamal, renamed defs, hidden hints) | PublicKeyCrypto L04, PublicKeyExam | PublicKeyExam |
-| 9 | Ring homomorphism (`mul_pow`) | ModularArithmetic L04 | — | — | — |
+| 9 | Multiplicative (monoid) homomorphism (`mul_pow`) | ModularArithmetic L04 | — | — | — |
 | 10 | Fermat's Little Theorem | ModularArithmetic L05 | NumberTheoryExam L01 (derived from Euler instead of cited) | NumberTheoryExam | NumberTheoryExam |
 | 11 | Euler's Theorem | ModularArithmetic L06 | PublicKeyCrypto L05 (RSA capstone), PublicKeyExam L01 (swapped exponents) | PublicKeyExam | PublicKeyExam, FinalExam |
 | 12 | Order of an element | GroupsAndOrders L01–L02 | NumberTheoryExam L02 (`pow_card_eq_one`, found by analogy) | NumberTheoryExam | NumberTheoryExam |

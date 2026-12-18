@@ -5,7 +5,7 @@ import Mathlib.Tactic.Common
 World "FinalExam"
 Level 2
 
-Title "Final Exam: The Identity, Three Ways at Once"
+Title "Final Exam: Spot the Unneeded Hypothesis"
 
 Introduction
 "
@@ -13,8 +13,8 @@ Introduction
 
 Matrix Algebra World proved three separate facts about the identity
 matrix: `det(1) = 1` (Level 3), `rank(1) = n` (Level 7), and
-`IsUnit (1).det` (the capstone). Combine two of them here without being
-walked through it.
+`IsUnit (1).det` (the capstone). You are given one of them; decide which
+fact the goal actually needs, without being walked through it.
 
 ### Your Task
 
